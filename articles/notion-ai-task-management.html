@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notion AIで仕事を整理・タスク管理する方法 | AI仕事術ラボ</title>
+<meta name="description" content="Notion AIで散らかったメモを整理し、タスクを抽出してToDo化する方法を解説。会議メモからのアクション抽出、自動入力、無料・有料プランの違いと使いどころまで整理します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">ツール別ガイド</span><time datetime="2026-11-25">2026-11-25</time></div>
+<h1>Notion AIで仕事を整理・タスク管理する方法</h1>
+<p>メモは増えるのに、タスクがいつまでも片付かない。原因の多くは「メモとタスクが別の場所にあること」です。Notion AIの価値は、文章をきれいに書けることより、<strong>メモが置いてある場所でそのままタスクに変えられること</strong>にあります。この記事では、公式ヘルプに書かれている機能だけを土台に、メモ整理からタスク抽出、会議メモのToDo化までの一連の流れと、無料・有料プランの使いどころを解説します。料金・仕様は2026年11月時点で確認した内容をもとにしています。契約前には必ずNotionの公式料金ページで確認してください。</p>
+<h2>まず結論：Notion AIは「書く道具」より「整理の道具」</h2>
+<p>Notion AIを「文章生成ツール」としてだけ使うと、ChatGPTやClaudeと大差ありません。差が出るのは次の3場面です。</p>
+<table><thead><tr><th style="text-align:left">場面</th><th style="text-align:left">Notion AIが向く理由</th></tr></thead><tbody><tr><td style="text-align:left">散らかったメモの整理</td><td style="text-align:left">メモと同じページで要約・箇条書き化・表への変換ができる</td></tr><tr><td style="text-align:left">タスクの抽出</td><td style="text-align:left">ページの内容からタスクを抜き出し、データベースに並べられる</td></tr><tr><td style="text-align:left">会議メモのToDo化</td><td style="text-align:left">文字起こし・要約・アクション抽出までを同じ場所でつなげられる</td></tr></tbody></table>
+<p>Notionをすでにメモやタスクの置き場所にしている人ほど効果が出ます。逆に、Notionをまだ使っていない人がAIだけ目当てに入れても、整理する対象がないため効果は出にくいのが実情です。</p>
+<h2>Notion AIの4つの入り口</h2>
+<p>公式ヘルプによると、入り口は主に次の4つです。場面ごとに使い分けるのが基本です。</p>
+<table><thead><tr><th style="text-align:left">入り口</th><th style="text-align:left">操作</th><th style="text-align:left">向く場面</th></tr></thead><tbody><tr><td style="text-align:left">Notionエージェント</td><td style="text-align:left">サイドバーまたは画面の下隅から開く</td><td style="text-align:left">ワークスペース全体への質問、複数ステップのタスク実行、現在のページの要約</td></tr><tr><td style="text-align:left">AIで編集</td><td style="text-align:left">テキストを選択して「AIで編集」を選ぶ</td><td style="text-align:left">文法の修正、短縮、トーンの変更</td></tr><tr><td style="text-align:left">スペースキー</td><td style="text-align:left">新しい行でスペースキーを押してプロンプトを入力</td><td style="text-align:left">新しいテキストの下書き</td></tr><tr><td style="text-align:left">AIブロック</td><td style="text-align:left">ページに「/AIブロック」と入力する</td><td style="text-align:left">決まった形式の出力（要約、重要ポイントの抽出など）をページ内に置く</td></tr></tbody></table>
+<p>日常の整理作業では、エージェントとAIブロックが中心です。「AIで編集」は手直し用、スペースキーは下書き用と割り切ると迷いません。</p>
+<h2>メモ整理：まず「読める形」にしてから分ける</h2>
+<p>メモ整理の手順は、(1)要約する、(2)構造化する、(3)仕分ける、の3段階です。いきなりタスク化せず、まず読める形にします。</p>
+<h3>1. 要約する</h3>
+<p>長いメモは、エージェントに「このページを箇条書きで要約して」と頼みます。公式ガイドも「重要なポイントのリストを作成して」「この情報を表にまとめて」といった依頼を例として挙げています。読む前に全体像を先に押さえる使い方が向いています。</p>
+<h3>2. 構造化する</h3>
+<p>要約した内容を、AIブロックで「決定事項」「未決定事項」「次のアクション」に分けます。分け方を毎回変えると後から探せなくなるため、<strong>分け方の型を1つに固定する</strong>のがコツです。</p>
+<h3>3. 仕分ける（データベースの自動入力）</h3>
+<p>公式ヘルプによると、Notion AIにはデータベースのプロパティを自動入力する機能があります。ただし自動入力は「下書き」として扱い、結果をそのまま信じないことが大切です。特にステータスや優先度はAIの判断と自分の判断が食い違うことがあるため、自動入力のあとに目で確認する1手間を運用ルールに入れておいてください。</p>
+<h2>タスク抽出：メモからToDoを抜き出す手順</h2>
+<p>メモからタスクを抽出するときは、エージェントに次のように頼みます。</p>
+<blockquote><p>このページから、やるべきことをタスクとして抽出して。担当者と期限が書かれているものは一緒に抜き出して。期限が書かれていないものは「期限未定」と明記して、勝手に期限を作らないで。</p></blockquote>
+<p>最後の一文が重要です。AIは空白を埋めたがるため、期限や担当者を推測で補うことがあります。「分からないものは分からないと書く」指示で、誤ったタスクを減らせます。</p>
+<p>抽出したタスクは、タスク用のデータベースに入れます。プロパティは最初は次の5つに絞るのがおすすめです。増やしすぎると入力が面倒になり、使われなくなります。</p>
+<table><thead><tr><th style="text-align:left">プロパティ</th><th style="text-align:left">役割</th></tr></thead><tbody><tr><td style="text-align:left">タスク名</td><td style="text-align:left">やることそのもの</td></tr><tr><td style="text-align:left">ステータス</td><td style="text-align:left">未着手／進行中／完了</td></tr><tr><td style="text-align:left">担当者</td><td style="text-align:left">誰がやるか（自分だけなら不要）</td></tr><tr><td style="text-align:left">期限</td><td style="text-align:left">いつまでか。未定なら「期限未定」と明記</td></tr><tr><td style="text-align:left">元メモ</td><td style="text-align:left">どのメモから出たタスクか（ページへのリンク）</td></tr></tbody></table>
+<p>「元メモ」を残すのは、後から「このタスクは何の話だったか」を確認できるようにするためです。</p>
+<h2>会議メモからのToDo化：文字起こし→要約→タスクの3段</h2>
+<p>公式ヘルプによると、Notion AIにはAIミーティングノートがあり、会議の文字起こし・要約・インサイトの抽出ができるとされています。ToDo化の流れは次の3段です。</p>
+<ol><li><strong>文字起こし・要約する</strong>：AIミーティングノートで会議内容を文字起こしし、要約を作る</li></ol><ol><li><strong>アクションを抽出する</strong>：要約から「誰が・何を・いつまでに」を抜き出す</li></ol><ol><li><strong>タスク化する</strong>：抜き出したアクションをタスクデータベースに入れ、担当者と期限を確認する</li></ol>
+<p>ここで大事なのは、3段目の「確認する」を省かないことです。AIが抽出したアクションは、会議で実際に決まったこととずれる場合があります。会議の直後に5分だけ確認する時間を取るのが、ToDo化を失敗させないコツです。なお、AIミーティングノートのフル機能の利用にはプランの条件があります。</p>
+<h2>無料・有料の違いと使いどころ</h2>
+<p>Notion AIは、かつてのような単体の有料アドオンではなく、プランに組み込まれる形に変わっています。2026年11月時点で確認した内容をもとに整理すると、次のようになります。金額は年払いの場合の目安で、月払いでは高くなる場合があります。正確な金額と利用回数の上限は、契約前に公式料金ページで確認してください。</p>
+<table><thead><tr><th style="text-align:left">プラン</th><th style="text-align:left">月額の目安（年払い）</th><th style="text-align:left">Notion AIの扱い</th></tr></thead><tbody><tr><td style="text-align:left">Free</td><td style="text-align:left">0ドル</td><td style="text-align:left">限られた回数の無料AI回答で試せる</td></tr><tr><td style="text-align:left">Plus</td><td style="text-align:left">10ドル／ユーザー</td><td style="text-align:left">Freeと同じく限られた回数の試用範囲</td></tr><tr><td style="text-align:left">Business</td><td style="text-align:left">20ドル／ユーザー</td><td style="text-align:left">Notion AIが含まれる（エージェント、AIミーティングノート、検索など）</td></tr><tr><td style="text-align:left">Enterprise</td><td style="text-align:left">要問い合わせ</td><td style="text-align:left">Businessの内容に加え、管理・セキュリティ面の機能が追加される</td></tr></tbody></table>
+<p>ポイントは、<strong>FreeとPlusではAIを「試す」範囲にとどまる</strong>ことです。公式の説明でも、Free・Plusのユーザーは限られた数の無料AI回答で機能を試せるとされています。毎日メモ整理やタスク抽出に使いたい場合は、Business以上のプランが前提になります。ただし「カスタムエージェント」など一部の高度な機能は別途クレジット制になる場合がある、という整理も見られます。使う機能が自分のプランに含まれるかは、公式ページで個別に確認してください。</p>
+<h3>使いどころの判断</h3>
+<ul><li><strong>個人でメモ要約だけ試したい</strong>：Freeプランの試用範囲で十分なケースが多い</li></ul><ul><li><strong>Notionでタスク管理をしている個人・小チーム</strong>：週に何度も整理・抽出をするならBusinessを検討する段階</li></ul><ul><li><strong>会議のToDo化をチームで回したい</strong>：AIミーティングノートが使えるプランが必要。会議の頻度と人数で費用対効果を計算する</li></ul><ul><li><strong>Notionをまだ使っていない</strong>：まずNotion自体を1〜2週間使って、メモとタスクが集まる場所を作る。AIはその後で十分</li></ul>
+<p>「AIが使いたいからBusinessにする」のではなく、「Notionに整理する対象がたまっているからBusinessにする」という順番が、無駄な課金を避ける判断です。</p>
+<h2>失敗しやすい使い方と対策</h2>
+<p>よくある失敗は3つあります。</p>
+<p>1つ目は、<strong>AIに期限や担当者を推測させること</strong>です。「期限未定」と明記させる指示を入れないと、AIがそれらしい日付を作ることがあります。プロンプトに「分からないものは分からないと書く」を必ず入れてください。</p>
+<p>2つ目は、<strong>全部の自動化を目指すこと</strong>です。最終確認をなくすと誤ったタスクが増えます。AIは「下書きを作る人」、自分は「確認する人」という役割分担を決めておくのが安全です。</p>
+<p>3つ目は、<strong>ページの構造がバラバラなままAIを使うこと</strong>です。メモの置き場所や見出しの付け方が人によって違うと、AIの検索や要約の精度が落ちます。チームで使う場合は、メモの型（決定事項・未決定事項・次のアクション）を共有してからAIを入れてください。</p>
+<p>勤務先の情報を扱う場合は、社内ルールと機密情報の扱いを事前に確認してください。Notion AIはワークスペースのアクセスルールに従うとされていますが、入れてよい情報は自分で判断する必要があります。</p>
+<h2>Businessに切り替える判断基準</h2>
+<p>次のうち2つ以上当てはまれば、Businessプランを検討する段階です。</p>
+<ul><li>[] Free・PlusのAI試用回数を1週間以内に使い切った</li></ul><ul><li>[] 週に3回以上、メモ整理やタスク抽出にNotion AIを使っている</li></ul><ul><li>[] 会議のToDo化を週1回以上やりたい</li></ul><ul><li>[] チームで同じタスクデータベースを使いたい</li></ul>
+<p>1つも当てはまらない場合は、無料の試用範囲で様子を見るのが無駄のない判断です。</p>
+<h2>まとめ</h2>
+<ul><li>Notion AIの強みは「メモと同じ場所でタスク化できること」</li></ul><ul><li>整理の順番は「要約→構造化→仕分け→タスク化」</li></ul><ul><li>期限や担当者が分からないものは「分からない」と明記させる</li></ul><ul><li>会議メモのToDo化は、抽出後の5分確認が欠かせない</li></ul><ul><li>Free・Plusは試用範囲。毎日使うならBusinessが前提になる</li></ul><ul><li>課金の判断は、Notionに整理する対象がたまってから</li></ul>
+<p>まずはFreeプランで、今日のメモ1件を要約し、そこからタスクを3つ抜き出すところから始めてください。それが回り始めたら、データベースと週次レビューを足していくのが最も失敗しにくい進め方です。</p>
+<h2>出典</h2>
+<ul><li>Notion公式 料金プラン（Notion AIのプラン別扱い：Free・Plusは限定トライアル、BusinessはNotion Agent・AIミーティングノートを含む）: <a href="https://www.notion.com/pricing">https://www.notion.com/pricing</a></li></ul><ul><li>Notion AIの使い方と料金、公式ヘルプの内容をもとにした整理: <a href="https://digirise.school/blog/notion-ai-how-to-use">https://digirise.school/blog/notion-ai-how-to-use</a></li></ul><ul><li>Notion AIの料金体系とプラン別のAI利用範囲（公式料金ページをもとにした整理）: <a href="https://www.layer3labs.io/guides/notion-ai-pricing">https://www.layer3labs.io/guides/notion-ai-pricing</a></li></ul><ul><li>Notion AIの機能とプラン別の違い（公式ドキュメント確認をもとにした整理）: <a href="https://aiweekly.co/learning-ai/ai-applications/how-to-use-notion-ai">https://aiweekly.co/learning-ai/ai-applications/how-to-use-notion-ai</a></li></ul><ul><li>Notion AIの料金とプラン構造の整理: <a href="https://www.cloudzero.com/blog/notion-ai-pricing/">https://www.cloudzero.com/blog/notion-ai-pricing/</a></li></ul>
+<p>※料金・機能は変更されることがあります。契約前にNotionの公式料金ページで最新情報を確認してください。細かな利用回数の上限など、確認できなかった部分は断定せず、公式確認を前提としています。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="chatgpt-beginner-guide.html">ChatGPTの使い方【日本語・初心者向け】登録から最初の仕事活用まで</a></li><li><a href="chatgpt-plans-pricing.html">ChatGPTの有料プランの違いと料金</a></li><li><a href="claude-long-text-guide.html">Claudeの使い方【長文・文章作成向け】無料と有料の違いと使い分け</a></li><li><a href="gemini-google-docs-guide.html">Geminiの使い方【Googleドキュメント連携】仕事で使える時短手順</a></li><li><a href="perplexity-research-guide.html">Perplexityの使い方【調べ物・リサーチ向け】出典つきで正確に調べる方法</a></li><li><a href="microsoft-365-copilot-guide.html">Microsoft 365 Copilotの仕事活用｜Word・Outlook・Teamsでの使い方と料金</a></li><li><a href="chatgpt-gpts-guide.html">ChatGPTのGPTs自作ガイド｜作り方と2026年12月11日の提供終了・プラグインへの移行</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

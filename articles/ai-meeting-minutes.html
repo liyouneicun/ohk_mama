@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI議事録の自動作成 手順とコツ | AI仕事術ラボ</title>
+<meta name="description" content="AI議事録を自動作成する手順を解説。Zoom・Teams・Google Meetの純正機能と録音ファイルからの作成方法、共有前の確認ポイント、社外秘の会議で気をつけたい点をまとめました。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">業務タスク別活用</span><time datetime="2026-11-24">2026-11-24</time></div>
+<h1>AI議事録の自動作成 手順とコツ</h1>
+<p>会議が終わったあと、議事録を書く時間がない。メモは断片的で、誰が何を決めたのかがあいまいになる。AI議事録は、その悩みを減らすための仕組みだ。ただし、AIに任せれば完成品が届く、という期待は少し修正が必要だ。AIが得意なのは文字起こしと要約の下書きまでで、数字や期限、決定事項を確定させるのは人である。</p>
+<p>この記事では、Zoom・Microsoft Teams・Google Meetの純正機能を使う方法と、録音ファイルから作る方法を、4段階の流れに分けて説明する。会議の冒頭で参加者に伝える一言や、共有前のチェックリストも用意した。</p>
+<h2>AI議事録の基本の流れは4段階</h2>
+<p>AI議事録の作成は、大きく4つの段階に分けると失敗しにくい。</p>
+<ol><li><strong>録音する</strong>：会議の冒頭で、文字起こしとAI要約を使うことを参加者に伝える。記録したくない話題になったら、その部分は録音を止める。</li></ol><ol><li><strong>文字起こしをする</strong>：会議ツールの機能か、録音を読み込ませたツールで、発言を文字にする。</li></ol><ol><li><strong>要約の下書きを作る</strong>：文字起こしから、要点・決定事項・タスクの候補をAIに出させる。</li></ol><ol><li><strong>人が確かめて確定させる</strong>：会議に出ていた人が読み、誤りを直してから共有する。</li></ol>
+<p>この4段階を守るだけで、議事録の品質は大きく変わる。とくに重要なのは最後の人の確認である。MicrosoftはTeamsの要約について、AIが生成した内容の一部は不正確・不完全・不適切な場合があると案内している。GoogleもMeetの自動メモ生成について、要約が不完全または不正確だったり、生成されなかったりする場合があるとしている。AIの下書きをそのまま共有するのは避けたい。</p>
+<h2>Zoom・Teams・Google Meetで始める手順</h2>
+<p>いずれのツールも、会社の契約や管理者の設定で機能がオフになっていると、ボタンが表示されない場合がある。ボタンが見当たらないときは、社内の管理者に確認するのが早い。</p>
+<h3>Microsoft Teamsの場合</h3>
+<p>会議の操作ボタンにある「その他のアクション」から文字起こしを開始する。録画を開始すると、文字起こしも自動で始まる仕組みである。会議が終わったあとは、会議チャットの「まとめ」タブで内容を確認できる。開催者と共同開催者は、文書ファイルとしてダウンロードすることもできる。</p>
+<p>Teamsのインテリジェント要約を使うには、Teams PremiumやMicrosoft Copilotのライセンスが必要になる場合がある。自分のアカウントで使えるかどうかは、会議画面の表示と社内のライセンス状況で確認する。</p>
+<h3>Google Meetの場合</h3>
+<p>画面右上にある「自動メモ生成」のアイコンを押し、「メモの作成を開始」を押す。会議の前に、カレンダーの予定から設定することもできる。作成されたメモは、主催者のGoogleドライブ内の「Google Meet」フォルダに保存され、カレンダーの予定にも添付される。</p>
+<p>Meetの自動メモ生成は、対象のGoogle WorkspaceのエディションやGoogle AIのプランが必要になる場合がある。個人の無料アカウントでは使えないことがあるため、仕事で使う前に自分の環境で確認しておきたい。</p>
+<h3>Zoomの場合</h3>
+<p>主催者が、画面右上にあるZoom AIのアイコンから会議の要約を選んで開始する。参加者は、主催者に開始を求めることができる。要約は、主催者が共有を選んだ場合に、サインインしている参加者へメールで届く。</p>
+<p>Zoomの会議の要約は、Zoom WorkplaceのPro以上のプランの利用者が対象になる場合がある。無料プランで使えないときは、プランか別ツールの利用を検討する。</p>
+<h2>対面の会議は録音ファイルから作る</h2>
+<p>会議室に集まる対面の会議では、会議ツールの自動機能は使えない。スマートフォンやICレコーダーで録音しておき、その音声ファイルを文字起こし機能に読み込ませる方法が現実的である。</p>
+<p>対面で録音するときのコツは3つある。</p>
+<ul><li>スマートフォンを全員から同じくらいの距離に置く</li></ul><ul><li>会議の最後に、決まったことを読み上げておく</li></ul><ul><li>固有名詞や金額が出たら、その場で言い直してもらう</li></ul>
+<p>会議の最後に決定事項を読み上げておくと、AIの下書きで直す箇所が減る。たとえば「決定事項は3つ。1つ目は来週火曜までに見積もりを出す。担当は佐藤さん。2つ目は……」と口頭で整理するだけで、要約の精度が上がる。</p>
+<h2>議事録の下書きを作るプロンプト</h2>
+<p>文字起こしができたら、AIにそのまま「議事録を作って」と頼むのではなく、形式を指定する。次の指示文をコピーして、文字起こしと一緒に貼り付ける。</p>
+<pre><code>次の形式で、この会議の議事録を作ってください。
+1. 会議名・日時・参加者
+2. 議題（議題ごとに、議論の要点を2〜3行）
+3. 決定事項
+4. 未決事項と、次回までに確認すること
+5. タスク（担当者・期限）
+発言にない日付や担当者は推測で埋めず、「未定」と書いてください。</code></pre>
+<p>この指示のポイントは、最後の1行である。AIは空白を埋めたがるため、発言にない担当者や期限を推測で補うことがある。「未定」と書かせることで、人が確認すべき場所が明確になる。</p>
+<h2>共有前のチェックリスト</h2>
+<p>AIの下書きを共有する前に、次の5項目を確認する。</p>
+<ul><li>[] 日付・金額・数量が文字起こしと一致しているか</li></ul><ul><li>[] 決定事項と未決事項が混ざっていないか</li></ul><ul><li>[] 担当者と期限が「未定」のままになっていないか</li></ul><ul><li>[] 社外秘の情報が含まれていないか</li></ul><ul><li>[] 参加者の名前の表記ゆれがないか</li></ul>
+<p>とくに社外秘の会議では、共有範囲を決めてから送る。会議ツールの要約は、開催者や主催者のアカウントに保存される場合が多い。共有先を間違えると、社外の参加者にまで届くことがある。送る前に、宛先と共有範囲をもう一度確認する。</p>
+<h2>自動化するならカレンダー連携が便利</h2>
+<p>毎回手動で開始するのが面倒な場合は、専用の議事録ツールでカレンダーを連携する方法がある。カレンダーを1回連携し、会議ボットが参加する会議の条件を選ぶと、予定の時刻にボットがZoom・Teams・Google Meetへ入室し、会議が終わると文字起こしと要約の下書きができている仕組みである。</p>
+<p>ただし、ボットが会議に入ること自体を、参加者に事前に伝えておく必要がある。社外の会議では、相手の許可なくボットを入れるのは避けたい。社内の定例会議から試して、運用ルールを決めるのが安全である。</p>
+<h2>よくある失敗と対処法</h2>
+<h3>要約が短すぎて何が決まったか分からない</h3>
+<p>原因は、会議の目的がAIに伝わっていないことである。文字起こしと一緒に「この会議の目的は、来月のキャンペーンの担当と期限を決めることです」と一文添えるだけで、要約の焦点が合う。</p>
+<h3>固有名詞が毎回間違う</h3>
+<p>人名や商品名は、文字起こしの段階で聞き間違えやすい。会議の冒頭で参加者の名前を読み上げるか、文字起こしに用語リストを渡せるツールでは、事前に登録しておく。</p>
+<h3>録音が途中で止まっていた</h3>
+<p>会議ツールの録音は、主催者の権限やストレージ容量で止まることがある。重要な会議では、スマートフォンでの録音をバックアップとして併用すると安心である。</p>
+<h2>まとめ</h2>
+<p>AI議事録の自動作成は、録音・文字起こし・要約・人の確認の4段階で進める。Zoom・Teams・Google Meetにはそれぞれ純正の要約機能があるが、プランや管理者の設定によって使えない場合がある。対面の会議は録音ファイルから作る。AIの下書きは便利だが、数字・期限・決定事項は人が確認してから共有する。この一手間があるからこそ、AI議事録は仕事で使える品質になる。</p>
+<hr>
+<h2>出典</h2>
+<ul><li>Microsoft Teams / Google Meet / Zoom の会議要約・文字起こし機能の説明と、プラン・保存先の注意点：<a href="https://www.bundlyze.co.jp/column/ai-meeting-minutes-rules">https://www.bundlyze.co.jp/column/ai-meeting-minutes-rules</a></li></ul><ul><li>会議ボットによる自動参加、カレンダー連携、議事録の様式指定の例：<a href="https://jp.klang.ai/ai-meeting-minutes/">https://jp.klang.ai/ai-meeting-minutes/</a></li></ul><ul><li>各ツールの機能名や利用条件は、契約プランや管理者設定によって変わる。利用前に、各サービスの公式ヘルプで最新の条件を確認すること。</li></ul>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="ai-email-reply-prompts.html">AIでメール返信を作るプロンプト例文集</a></li><li><a href="ai-excel-efficiency.html">ChatGPTでExcelを効率化する方法</a></li><li><a href="ai-slides-documents.html">AIで仕事の資料・スライドを作る方法</a></li><li><a href="chatgpt-pdf-summary.html">ChatGPTでPDF・長文資料を要約・読み解く方法</a></li><li><a href="ai-english-email-translation.html">AIで英文メール・翻訳を仕事で使う方法｜DeepLとChatGPTの使い分け</a></li><li><a href="chatgpt-data-analysis.html">ChatGPTでデータ分析・グラフ作成する方法｜CSV・Excelの読み込みと誤りを防ぐ確認手順</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

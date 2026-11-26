@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPTのGPTs自作ガイド｜作り方と2026年12月11日の提供終了・プラグインへの移行 | AI仕事術ラボ</title>
+<meta name="description" content="ChatGPTのGPTs自作ガイド。GPT Builderでの作り方、指示文の書き方、社内共有の注意点を解説。2026年12月11日の提供終了とプラグインへの移行、個人アカウントで新規作成ができない点も整理します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">ツール別ガイド</span><time datetime="2026-11-26">2026-11-26</time></div>
+<h1>ChatGPTのGPTs自作ガイド｜作り方と2026年12月11日の提供終了・プラグインへの移行</h1>
+<p>GPTsは、指示や参照ファイル、Web検索などの機能を組み合わせて、特定の目的に合わせて設定したChatGPTです。毎回同じ指示を入力しなくても、決まった方針で回答させることができます。ただし、GPTsは2026年12月11日に提供終了が予定されており、新規作成も制限されています。この記事では、GPTsの作り方と指示文の書き方、社内共有の注意点に加えて、提供終了とプラグインへの移行まで解説します。料金・仕様は変更が速いため、使う前に必ずOpenAIの公式ヘルプで確認してください。確認時点は2026年11月26日です。</p>
+<h2>まず結論：今から新規作成はほぼできない。資産は指示文として残す</h2>
+<p>GPTsについて、最初に押さえるべき現状は次のとおりです。OpenAIの公式ヘルプによると、OpenAIはカスタムGPTの提供を終了し、プラグインへの移行を進める予定です。標準の提供終了は2026年12月11日とされています。個人向けのFree・Go・Plus・Proのアカウントでは、新しいGPTsの作成・公開はできません。</p>
+<table><thead><tr><th style="text-align:left">状況</th><th style="text-align:left">内容</th></tr></thead><tbody><tr><td style="text-align:left">個人アカウント（Free・Go・Plus・Pro）</td><td style="text-align:left">新しいGPTsの作成・公開はできない</td></tr><tr><td style="text-align:left">対象のEnterpriseワークスペース</td><td style="text-align:left">新規作成は2026年10月26日に終了。既存のGPTsは提供終了まで使えて編集できる</td></tr><tr><td style="text-align:left">既存のGPTs</td><td style="text-align:left">提供終了日まで使える。移行後は元のGPTsは読み取り専用になる</td></tr><tr><td style="text-align:left">移行先</td><td style="text-align:left">プラグイン。指示はスキルに、参照ファイルは参照ファイルに引き継がれる</td></tr></tbody></table>
+<p>つまり、今からGPTsを新規に作るのは、ほとんどの人にはできません。ただし、GPTsの作り方で身につけた「指示文の書き方」は、プラグインやプロジェクトでもそのまま使えます。この記事は、作り方の知識と、提供終了への備えの両方を解説します。</p>
+<h2>GPTsとは：自分専用のChatGPTを作る仕組み</h2>
+<p>GPTs（カスタムGPT）は、回答の方針を指定する指示、参照用のファイル、Web検索や画像生成、データ分析などの機能を組み合わせて、特定の目的に合わせて設定したChatGPTです。GPTsを作るためのツールは「GPT Builder」といいます。プログラミングは不要で、GPT Builderとの会話で要望を伝える方法と、設定項目を直接編集する方法があります。</p>
+<p>GPTsで実現できることは、主に次の3つです。毎回同じ指示を省くこと、社内の資料を参照させること、Web検索や画像生成、データ分析などの機能を目的に合わせて組み合わせることです。</p>
+<p>既存のGPTsは、自分で作成しなくても、無料プランを含むChatGPTのアカウントで利用できます。「GPTを探す」から目的に合ったGPTを選び、チャットを始めるだけで使えます。社内で共有されたGPTsは、共有リンクから開きます。</p>
+<h2>作り方：GPT Builderでの手順</h2>
+<p>以下は、作成権限のあるワークスペースでの手順です。作成・編集はWeb版のChatGPTで行います。個人アカウントでは新規作成ができないため、自分のアカウントで「作成」が表示されない場合は、制限によるものです。</p>
+<ol><li><strong>「GPTを探す」から「作成」を選ぶ</strong>：Web版のChatGPTで「GPTを探す」を開き、「作成」を選ぶと、GPT Builderの作成画面が開きます</li></ol><ol><li><strong>用途を伝えて設定案を作る</strong>：GPT Builderとの会話で用途を伝え、名前・説明・指示・ナレッジ・機能を確認します</li></ol><ol><li><strong>設定項目を直接編集する</strong>：会話で作った設定案は、設定画面で直接編集できます。指示文、会話の開始例、参照ファイル、使える機能を整えます</li></ol><ol><li><strong>プレビューで試す</strong>：作成画面のプレビューで実際に質問し、意図と違う回答が出たら指示文を直して試し直します</li></ol><ol><li><strong>作成して共有範囲を選ぶ</strong>：共有範囲は、自分だけ、特定の利用者、ワークスペース内、公開などから選びます。選べる範囲は、ワークスペースの設定と権限によって異なります</li></ol>
+<h2>指示文の書き方：役割・出力形式・禁止事項を分ける</h2>
+<p>GPTsの出来は、指示文でほぼ決まります。指示文は、次の4つの要素に分けて書くのが基本です。</p>
+<table><thead><tr><th style="text-align:left">要素</th><th style="text-align:left">書くこと</th><th style="text-align:left">例</th></tr></thead><tbody><tr><td style="text-align:left">役割</td><td style="text-align:left">GPTsの立場と専門分野</td><td style="text-align:left">「あなたは社内の議事録作成の担当者です」</td></tr><tr><td style="text-align:left">対象と目的</td><td style="text-align:left">誰のための何をするか</td><td style="text-align:left">「営業チームの会議の議事録を、決定事項と担当者を中心にまとめます」</td></tr><tr><td style="text-align:left">出力の形</td><td style="text-align:left">形式と長さ</td><td style="text-align:left">「決定事項、担当者、期限の3つの見出しで、箇条書きにします」</td></tr><tr><td style="text-align:left">禁止事項</td><td style="text-align:left">やってはいけないこと</td><td style="text-align:left">「推測で決まったことを書かない。分からないことは『不明』と書く」</td></tr></tbody></table>
+<p>指示文の例は、次のとおりです。</p>
+<blockquote><p>あなたは社内の議事録作成の担当者です。営業チームの会議の音声文字起こしを読み、決定事項と担当者、期限を中心にまとめてください。
+出力は「決定事項」「担当者と期限」「次回までの宿題」の3つの見出しで、箇条書きにします。
+推測で決まったことを書かず、分からないことは「不明」と書いてください。数字と日付は原文のまま使います。</p></blockquote>
+<p>会話の開始例（Conversation starters）も設定できます。使う人が最初に押す質問の例を3〜4個用意すると、使い始めのハードルが下がります。たとえば「今週の会議の議事録を作って」「決定事項だけ抜き出して」のような例です。</p>
+<h2>社内共有の注意点</h2>
+<p>GPTsを社内で共有するときは、作る前の確認が大事です。次の5点に気をつけてください。</p>
+<ol><li><strong>社外秘のファイルをナレッジに入れない</strong>：参照ファイルに社外秘や個人情報を入れると、共有範囲の全員が見られる状態になります。入れる前に、ファイルの公開範囲を確認してください</li></ol><ol><li><strong>共有範囲を最小限にする</strong>：最初は自分だけか、特定の利用者に限定し、動作を確認してから範囲を広げます</li></ol><ol><li><strong>指示文に社内の固有名詞を入れすぎない</strong>：部署名や製品名を指示文に入れると、共有範囲が広がったときに誤解を招きます</li></ol><ol><li><strong>回答の責任は使う側にある</strong>：GPTsの回答は、必ず人の目で確認します。数字や日付、決定事項は、元の資料と突き合わせてから使います</li></ol><ol><li><strong>作成者と管理者を決める</strong>：誰が作り、誰が直すかを決めておかないと、古い指示文のまま使われ続けます</li></ol>
+<p>社内で使うGPTsは、個人アカウントではなく、会社のアカウントやワークスペースで作るのが基本です。個人アカウントで作ったGPTsを業務で共有すると、管理の責任があいまいになります。</p>
+<h2>提供終了とプラグインへの移行</h2>
+<p>OpenAIは、GPTsからプラグインへの移行を進めています。プラグインは、再利用できる指示、参照ファイル、接続したアプリをまとめた仕組みです。移行で引き継がれるものと、引き継がれないものは次のとおりです。</p>
+<table><thead><tr><th style="text-align:left">GPTsの要素</th><th style="text-align:left">移行後</th></tr></thead><tbody><tr><td style="text-align:left">指示</td><td style="text-align:left">プラグイン内のスキルになる</td></tr><tr><td style="text-align:left">参照ファイル（ナレッジ）</td><td style="text-align:left">プラグインの参照ファイルにコピーされる</td></tr><tr><td style="text-align:left">接続したアプリ</td><td style="text-align:left">プラグインのアプリとして追加される</td></tr><tr><td style="text-align:left">カスタムアクション</td><td style="text-align:left">引き継がれない。作り直しが必要</td></tr><tr><td style="text-align:left">選択したモデル</td><td style="text-align:left">引き継がれない</td></tr><tr><td style="text-align:left">共有設定</td><td style="text-align:left">引き継がれない。移行したプラグインは非公開から始まる</td></tr><tr><td style="text-align:left">未公開の下書き</td><td style="text-align:left">引き継がれない。最新の公開版が移行の対象</td></tr></tbody></table>
+<p>移行の手順は、自分のアカウントやワークスペースに表示される案内に従います。公式ヘルプでは、「My GPTs」を開き、移行の選択肢が表示されたら「プラグインへ移行」を選ぶよう案内されています。移行の対象になるのは、最新の公開版です。下書きは引き継がれないため、公開していない変更がある場合は、先に公開しておく必要があります。移行したあと、元のGPTsは読み取り専用になります。</p>
+<h2>今から作るなら：指示文を資産として残す</h2>
+<p>新規作成ができない今、GPTsの代わりにできることは、指示文を資産として残すことです。指示文は役割・対象・出力の形・禁止事項の4要素で社内ドキュメントに保存し、会話の開始例と参照ファイルも一緒に残します。GPTsの指示文は、ChatGPTのプロジェクトや他の生成AIの指示文としても使えます。道具が変わっても、目的と出力の形をはっきり伝える技術は変わりません。</p>
+<h2>チェックリスト</h2>
+<p>GPTsを使う・移行する前に、次のチェックリストで確認してください。</p>
+<ul><li><input type="checkbox" disabled>自分のアカウントで新規作成ができるか、公式ヘルプとアカウントの表示で確認した</li></ul><ul><li><input type="checkbox" disabled>使っているGPTsの一覧と作成者を記録した</li></ul><ul><li><input type="checkbox" disabled>指示文と参照ファイルを社内ドキュメントとして保管した</li></ul><ul><li><input type="checkbox" disabled>参照ファイルに社外秘や個人情報が入っていないか確認した</li></ul><ul><li><input type="checkbox" disabled>共有範囲を最小限にし、動作を確認してから広げた</li></ul><ul><li><input type="checkbox" disabled>提供終了日と移行の案内を、自分のアカウントで確認した</li></ul><ul><li><input type="checkbox" disabled>カスタムアクションを使っているGPTsは、作り直しが必要だと把握した</li></ul><ul><li><input type="checkbox" disabled>移行後のプラグインを、プレビューで試してから使う</li></ul>
+<h2>まとめ</h2>
+<ul><li>GPTsは、指示・参照ファイル・機能を組み合わせた、自分専用のChatGPT</li></ul><ul><li>個人アカウントでは新規作成・公開はできず、対象のEnterpriseワークスペースでも2026年10月26日に新規作成が終了した</li></ul><ul><li>標準の提供終了は2026年12月11日。既存のGPTsはそれまで使えて編集できる</li></ul><ul><li>指示文は役割・対象と目的・出力の形・禁止事項の4要素に分けて書く</li></ul><ul><li>社内共有では、社外秘のファイルをナレッジに入れず、共有範囲を最小限にする</li></ul><ul><li>移行先はプラグイン。指示と参照ファイルは引き継がれるが、カスタムアクション・選択モデル・共有設定は引き継がれない</li></ul><ul><li>今からできることは、指示文と参照ファイルを資産として保管すること</li></ul>
+<p>使っているGPTsがある人は、まず一覧を作り、指示文を保管してください。提供終了の日程は、自分のアカウントやワークスペースに表示される案内で確認するのが確実です。</p>
+<h2>出典</h2>
+<ul><li>GPTs in ChatGPT｜OpenAIヘルプセンター（提供終了とプラグインへの移行、新規作成の終了、標準の提供終了日を確認）: <a href="https://help.openai.com/en/articles/8554407-gpts-in-chatgpt">https://help.openai.com/en/articles/8554407-gpts-in-chatgpt</a></li></ul><ul><li>Creating and editing GPTs｜OpenAIヘルプセンター（GPT Builderでの作成手順、個人アカウントで新規作成ができないこと、共有範囲を確認）: <a href="https://help.openai.com/en/articles/8554397-creating-and-editing-gpts">https://help.openai.com/en/articles/8554397-creating-and-editing-gpts</a></li></ul><ul><li>GPTsとは？使い方・作り方、活用例と提供終了・移行を解説（提供終了の日程と移行で引き継がれるものの日本語での整理を確認）: <a href="https://www.sedesign.co.jp/ai-blog/gpts">https://www.sedesign.co.jp/ai-blog/gpts</a></li></ul>
+<p>※料金・仕様は変更されることがあります。使う前にOpenAIの公式ヘルプで最新情報を確認してください。本記事に確認できなかった細かな条件は断定せず、公式確認を前提としています。提供終了の日程は、アカウントやワークスペースによって異なる場合があります。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="chatgpt-beginner-guide.html">ChatGPTの使い方【日本語・初心者向け】登録から最初の仕事活用まで</a></li><li><a href="chatgpt-plans-pricing.html">ChatGPTの有料プランの違いと料金</a></li><li><a href="claude-long-text-guide.html">Claudeの使い方【長文・文章作成向け】無料と有料の違いと使い分け</a></li><li><a href="gemini-google-docs-guide.html">Geminiの使い方【Googleドキュメント連携】仕事で使える時短手順</a></li><li><a href="perplexity-research-guide.html">Perplexityの使い方【調べ物・リサーチ向け】出典つきで正確に調べる方法</a></li><li><a href="notion-ai-task-management.html">Notion AIで仕事を整理・タスク管理する方法</a></li><li><a href="microsoft-365-copilot-guide.html">Microsoft 365 Copilotの仕事活用｜Word・Outlook・Teamsでの使い方と料金</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

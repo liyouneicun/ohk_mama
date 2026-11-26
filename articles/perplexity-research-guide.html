@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perplexityの使い方【調べ物・リサーチ向け】出典つきで正確に調べる方法 | AI仕事術ラボ</title>
+<meta name="description" content="Perplexityで出典つきの正確な調べ物をする方法を解説。無料とProの違い、Deep Researchの使い方、ChatGPTとの使い分け、出典の確認手順を紹介します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">ツール別ガイド</span></div>
+<h1>Perplexityの使い方【調べ物・リサーチ向け】出典つきで正確に調べる方法</h1>
+<p>「この情報、本当かな？」と思ったときに、検索結果を1つずつ開いて確かめるのは時間がかかります。Perplexityは、質問するとWebを検索し、出典を付けて答えるAI検索エンジンです。本記事では、Perplexityの基本的な使い方、無料とProの違い、出典を確認しながら正確に調べる手順を整理します。</p>
+<h2>Perplexityとは何か</h2>
+<p>Perplexity（パープレキシティ）は、質問に対してWebを検索して答えるAI検索エンジンです。公式の説明では、すべての回答に引用と元の情報へのリンクが付くとされています。ChatGPTが文章作成など幅広い作業を中心に作られているのに対し、Perplexityは検索を起点に、回答の各部分に出典を付けることを中心に作られています。</p>
+<p>使い方はシンプルです。perplexity.aiを開き、質問を文章で入力し、回答の引用をたどって原文を確認します。深く調べる場合はDeep Researchを選びます。調べ物の出発点に使い、結論は原文で確認する、という順番が基本です。利用は13歳以上が条件で、公式サイトとヘルプには日本語版があります。</p>
+<h2>料金プランと無料・有料の違い</h2>
+<p>料金は変わることがあるため、契約前に公式の料金ページで確認してください。2026年11月時点の情報として、個人向けの主なプランは次のとおりです。</p>
+<table><thead><tr><th style="text-align:left">プラン</th><th style="text-align:left">料金</th><th style="text-align:left">主な違い</th></tr></thead><tbody><tr><td style="text-align:left">Standard（無料）</td><td style="text-align:left">0ドル</td><td style="text-align:left">基本の検索はほぼ回数を気にせず使える。Pro検索は1日3回、リサーチは月1回</td></tr><tr><td style="text-align:left">Pro</td><td style="text-align:left">年払いで月17ドル相当（月払いは月20ドル）</td><td style="text-align:left">Pro検索とリサーチを多く使え、AIモデルを選べる</td></tr><tr><td style="text-align:left">Max</td><td style="text-align:left">月200ドル、年払いは年2,000ドル</td><td style="text-align:left">Proのすべてに加え、Maxだけのモデルと最も高い上限</td></tr></tbody></table>
+<p>金額はドル建てで、日本円の表示は公式で確認できませんでした。ProとMaxの上限は、ヘルプの比較表では回数ではなく、Proは平均的な使い方、Maxは高度な使い方に合わせた週と月の上限として示されています。具体的な回数は公式ページで確認してください。</p>
+<p>無料版でも、ふだんの検索（基本の検索）はほぼ回数を気にせず使え、答えには元になったページへの引用が付きます。回数が決まっているのは、詳しく調べるPro検索（1日3回）と、時間をかけて調べるリサーチ（月1回）です。AIモデルは質問に合わせてPerplexityが選び、自分では選べません。画像の生成、ファイルやアプリの作成、ブラウザのCometで操作を任せるComet Assistantは、無料では使えません。</p>
+<h3>まず無料で試す判断基準</h3>
+<p>まず無料版で十分なことが多いのは、調べ物の回数が少なく、基本の検索が中心の場合です。逆に、Pro検索やリサーチを毎日使う場合や、複数のAIモデルを使い分けたい場合は、Proの検討価値があります。なお、ソフトバンク、ワイモバイル、LINEMOの回線を使っている人向けに、Perplexity Proの初回6か月無料の案内があった、という情報もあります（2026年11月20日時点）。今も申し込めるかどうかは確認できなかったため、ご自身の契約の案内で確認してください。</p>
+<h2>基本の使い方：3ステップで調べる</h2>
+<h3>ステップ1：質問を具体的に書く</h3>
+<p>あいまいな質問は、あいまいな答えを生みます。調べたいことを具体的に書きましょう。</p>
+<ul><li>悪い例：「AIの料金を教えて」</li></ul><ul><li>良い例：「Perplexity Proの2026年11月時点の料金と、無料版との違いを教えて。出典も付けて」</li></ul>
+<p>調べたい対象、時点、知りたい内容（料金・違い・手順など）を1文に入れると、答えの精度が上がります。</p>
+<h3>ステップ2：回答の引用をたどる</h3>
+<p>Perplexityの回答には、文ごとに出典番号が付いています。出典番号をクリックすると、元のページが開きます。<strong>出典が付いていても、回答の正しさは別に確認が必要です。</strong> 数字や料金、日付など、仕事で使う情報は、必ず元のページを開いて確かめてください。</p>
+<p>確認のポイントは次の3つです。</p>
+<ol><li><strong>元のページは公式か</strong>：公式サイトや公式ヘルプなら信頼性が高いです。まとめサイトの場合は、そのまとめの出典も確認します</li></ol><ol><li><strong>日付は新しいか</strong>：料金や仕様は変わります。記事と元のページの更新日を確認します</li></ol><ol><li><strong>文脈が合っているか</strong>：引用された一文だけでなく前後の文も読み、意味を取り違えていないか確かめます</li></ol>
+<h3>ステップ3：深く調べる場合はDeep Researchを使う</h3>
+<p>1つの質問では足りないときは、Deep Researchを選びます。多くの情報源を読み、図表を含むレポートを作る機能です。調べ物の全体像をつかみたいときや、複数の情報源を比較したいときに使います。</p>
+<p>Deep Researchの使い方は次のとおりです。</p>
+<ol><li>検索画面で「Research」または「Deep Research」を選ぶ</li></ol><ol><li>調べたいテーマを具体的に入力する（例：「日本の主要な生成AIツールの料金比較。2026年11月時点の公式情報を基に」）</li></ol><ol><li>できたレポートを読み、気になる部分の出典を開いて原文を確認する</li></ol>
+<p>レポートは、そのまま仕事の資料にするのではなく、出典を確認したうえで自分の言葉でまとめ直すのが基本です。</p>
+<h2>そのまま使える質問の型</h2>
+<h3>料金や仕様を調べる</h3>
+<pre><code>○○の2026年11月時点の料金プランを教えてください。
+無料版と有料版の違いを表で比較し、出典も付けてください。</code></pre>
+<h3>最新情報を調べる</h3>
+<pre><code>○○について、2026年の最新情報を教えてください。
+公式発表や公式ヘルプを優先して出典を付けてください。
+発表日が分かる場合は日付も付けてください。</code></pre>
+<h2>ChatGPT・Geminiとの使い分け</h2>
+<table><thead><tr><th style="text-align:left">目的</th><th style="text-align:left">向いているもの</th><th style="text-align:left">理由</th></tr></thead><tbody><tr><td style="text-align:left">出典つきで最新の情報を調べる</td><td style="text-align:left">Perplexity</td><td style="text-align:left">検索を起点に、回答に引用が付く</td></tr><tr><td style="text-align:left">長文の作成・推敲</td><td style="text-align:left">Claude / ChatGPT</td><td style="text-align:left">文章の作成が中心の用途</td></tr><tr><td style="text-align:left">Googleサービスと連携した作業</td><td style="text-align:left">Gemini</td><td style="text-align:left">Gmail・ドキュメントと連携できる</td></tr><tr><td style="text-align:left">複数社のモデルを1つの契約で試す</td><td style="text-align:left">Perplexity Pro・Max</td><td style="text-align:left">OpenAI、Anthropic、Googleのモデルを選べる</td></tr></tbody></table>
+<p>1つのツールにこだわる必要はありません。調べ物はPerplexity、下書きはClaudeやChatGPT、Googleドキュメントでの作業はGemini、というように、作業ごとに使い分けるのが現実的です。</p>
+<h2>失敗しやすい点と対処法</h2>
+<p><strong>出典付きだから正しいと思い込む</strong>：これが最も多い失敗です。出典が付いていても、元のページの内容を取り違えている場合があります。数字や料金は、必ず元のページを開いて確かめてください。</p>
+<p><strong>回答の文章をそのまま公開する</strong>：Perplexityの回答の根拠はWebの記事です。公開物に使う場合は原文を引用し、回答の文章をそのまま公開しないでください。利用規約も、本サービスを明記せずに出力を公開することなどを制限しています。自分の言葉でまとめ直し、元の記事を読んで出典を示すのが基本です。</p>
+<p><strong>古い情報を新しいものとして使う</strong>：検索結果には古い記事も混ざります。料金や仕様を調べるときは、記事の日付と元のページの更新日を確認し、公式ページで最終確認してください。</p>
+<p><strong>無料版の上限を知らずに使う</strong>：Pro検索は1日3回、リサーチは月1回までです。使い切ると翌日まで待つ必要があるため、調べ物が多い日は質問をまとめてから使うと効率的です。</p>
+<h2>まとめ</h2>
+<p>Perplexityの使い方は、「具体的に質問する→出典をたどって原文を確認する→深く調べたいときはDeep Researchを使う」の3ステップです。出典が付くからといって正しいとは限らないため、数字や料金は必ず元のページで確認してください。この確認の手間を惜しまなければ、調べ物の時間は大きく短くなります。</p>
+<p>料金や機能は変わることがあるため、契約前に公式の料金ページとヘルプで最新情報を確認してください。</p>
+<h2>出典</h2>
+<ul><li>Perplexity 公式料金ページ（perplexity.ai）— 2026年11月時点のプラン・料金確認用</li></ul><ul><li>Perplexity ヘルプセンター — Pro検索・リサーチの上限、モデルの選択、学習への利用に関する説明</li></ul><ul><li>Perplexityとは｜使い方、料金、ChatGPTとの違い（2026年11月6日時点の公式情報をまとめた解説記事）: <a href="https://ai-media.co.jp/2026/11/06/perplexity-guide/">https://ai-media.co.jp/2026/11/06/perplexity-guide/</a></li></ul><ul><li>Perplexity Proの料金｜無料版の上限とソフトバンク特典（2026年11月20日時点の公式情報をまとめた解説記事）: <a href="https://no-lang.com/learn/perplexity-pricing">https://no-lang.com/learn/perplexity-pricing</a></li></ul>
+<p>※料金・機能・使用量の上限は変更されることがあります。契約前に必ず公式ページでご確認ください。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="chatgpt-beginner-guide.html">ChatGPTの使い方【日本語・初心者向け】登録から最初の仕事活用まで</a></li><li><a href="chatgpt-plans-pricing.html">ChatGPTの有料プランの違いと料金</a></li><li><a href="claude-long-text-guide.html">Claudeの使い方【長文・文章作成向け】無料と有料の違いと使い分け</a></li><li><a href="gemini-google-docs-guide.html">Geminiの使い方【Googleドキュメント連携】仕事で使える時短手順</a></li><li><a href="notion-ai-task-management.html">Notion AIで仕事を整理・タスク管理する方法</a></li><li><a href="microsoft-365-copilot-guide.html">Microsoft 365 Copilotの仕事活用｜Word・Outlook・Teamsでの使い方と料金</a></li><li><a href="chatgpt-gpts-guide.html">ChatGPTのGPTs自作ガイド｜作り方と2026年12月11日の提供終了・プラグインへの移行</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

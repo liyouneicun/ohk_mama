@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geminiの使い方【Googleドキュメント連携】仕事で使える時短手順 | AI仕事術ラボ</title>
+<meta name="description" content="GeminiとGoogleドキュメントの連携で仕事を時短する方法を解説。ドキュメント内での下書き・推敲・要約の手順、使えるプラン、無料版との違いを紹介します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">ツール別ガイド</span></div>
+<h1>Geminiの使い方【Googleドキュメント連携】仕事で使える時短手順</h1>
+<p>普段からGoogleドキュメントやGmailを使っている人にとって、Geminiの一番の強みは「別のアプリを開かずに、その場でAIが使えること」です。本記事では、GeminiとGoogleドキュメントの連携でできること、使えるプランの条件、仕事で使える時短手順を整理します。</p>
+<h2>Geminiとは何か</h2>
+<p>GeminiはGoogleが提供する生成AIのアシスタントで、日本語でそのまま使え、Googleアカウントがあればブラウザでもスマホアプリでも使えます。最大の特徴は、GmailやGoogleドライブなど、ふだん使っているGoogleのサービスと組み合わせて使えることです。ドキュメントを開いたまま下書きや推敲を頼める点が、仕事での時短につながります。</p>
+<h2>料金プランと無料・有料の違い</h2>
+<p>GeminiはGoogleアカウントがあれば無料で始められます。2026年10月時点の公式料金ページ（個人向け・日本）の内容は、次のとおりです。</p>
+<table><thead><tr><th style="text-align:left">プラン</th><th style="text-align:left">月額（日本円）</th><th style="text-align:left">主な内容</th></tr></thead><tbody><tr><td style="text-align:left">無料</td><td style="text-align:left">0円</td><td style="text-align:left">Flash-Liteモデル、画像の生成・編集、Deep Research、Gem、ストレージ15GB</td></tr><tr><td style="text-align:left">Google AI Plus</td><td style="text-align:left">725円</td><td style="text-align:left">無料版の2倍の使用量上限。Flashモデル、ストレージ400GB</td></tr><tr><td style="text-align:left">Google AI Pro</td><td style="text-align:left">2,900円</td><td style="text-align:left">無料版の4倍の使用量上限。Proモデルへのアクセス、ストレージ5TB</td></tr><tr><td style="text-align:left">Google AI Ultra</td><td style="text-align:left">14,500円／32,000円</td><td style="text-align:left">最先端の機能を最大限に活用。ストレージ20TB以上</td></tr></tbody></table>
+<p>料金は変わることがあるため、契約前に公式の料金ページで確認してください。</p>
+<h2>注意：ドキュメントでGeminiを使うには対象プランが必要</h2>
+<p>ここが一番の落とし穴です。Geminiアプリ（gemini.google.com）自体は無料でも使えますが、<strong>Googleドキュメントの中で文章作成にGeminiを使うには、対象プランが必要</strong>です。</p>
+<ul><li>個人の場合：Google AI Pro・Ultraが対象。Google AI Plusは対象外です</li></ul><ul><li>法人の場合：Google WorkspaceのBusiness Standard以上が対象。Business Starterは対象外です</li></ul><ul><li>デスクトップ版のみで使えます</li></ul>
+<p>つまり、月725円のGoogle AI Plusを契約しても、ドキュメント内での文章作成は使えません。Plusで使えるのは「Gmailの校正」まで、とされています。ドキュメント連携が目的なら、個人ならGoogle AI Pro（月2,900円）、法人ならBusiness Standard（1ユーザー月14ドル、米国向け・税別）以上が必要です。契約する前に、自分の目的に合うプランかどうかを必ず確認してください。</p>
+<h2>Geminiアプリとドキュメント連携の始め方</h2>
+<h3>手順1：Geminiアプリを開く</h3>
+<p>ブラウザでgemini.google.comを開き、Googleアカウントでログインします。画面下のテキストボックスに質問や依頼を入力し、送信アイコンを押すだけです。ファイルや画像を付けたいときは「ファイルを追加」のアイコンを使います。</p>
+<h3>手順2：Googleサービスとの連携を確認する</h3>
+<p>Geminiは、Gmail、Googleドキュメント、Googleドライブ、Google ToDoリスト、Google Keep、Googleカレンダーと連携できます。プロンプトの中で「メール」「ドキュメント」「ドライブ」「カレンダー」などのサービス名を指定するか、@を入力してサービスを選びます。たとえば「@Gmail 先週届いた見積もりのメールを探して、金額を一覧にして」のように頼めます。</p>
+<p>連携には、同じGoogleアカウントでのログインと「Gemini アプリ アクティビティ」のオンが必要です。オフだと接続できません。解除は設定の「接続済みのアプリ」から行えます。仕事用アカウントでは管理者の許可も関わります。なお、ドキュメントやGmailのコメント・画像、ドライブ内の画像・動画には対応しておらず、フォルダ管理や容量確認もできない、とされています。</p>
+<h2>ドキュメント内でできること</h2>
+<p>対象プランでGoogleドキュメントを開くと、「Geminiに相談」のサイドパネルが使えます。下書きの作成（ドライブのファイルを参照した初稿）、画像の生成、推敲・リライト、トーン変更、要約ができます。ドライブの既存ファイルを参照して書くことや、文書の文体を読み取ってそろえることもできます。</p>
+<h2>仕事で使える時短手順</h2>
+<h3>会議メモから議事録の下書きを作る</h3>
+<ol><li>Googleドキュメントに会議メモを貼り付ける</li></ol><ol><li>サイドパネルで「このメモから議事録の下書きを作ってください。決定事項と担当者・期限を表にまとめてください」と依頼する</li></ol><ol><li>できた下書きを読み、決定事項の抜けがないか原文と照らし合わせる</li></ol>
+<p>決定事項や期限の抜けは、後から気づくと手戻りが大きくなります。AIの下書きは必ず原文と照らし合わせてください。社外へのメールも、AIの下書きをそのまま送らず、宛名や金額、日付を自分で読み直してください。</p>
+<h2>そのまま使えるプロンプト例</h2>
+<h3>下書きを作る</h3>
+<pre><code>次の条件で、文書の下書きを作ってください。
+【目的】社内共有用の報告書
+【対象読者】部署のメンバー
+【文字数】1,000字程度
+【構成】背景、現状、課題、対応策の4つ
+【文体】です・ます調
+【禁止事項】確認できない数字を書かないこと</code></pre>
+<h3>Deep Researchで調べる</h3>
+<p>GeminiアプリでDeep Researchを選ぶと、多くの情報源を読んだレポートを作れ、Googleドキュメントへエクスポートできます。1日の実行回数には上限があり、ProとUltraは上限が高く設定されています。利用は18歳以上で、ログインが必要です。</p>
+<h2>失敗しやすい点と対処法</h2>
+<p><strong>安いプランを選んでドキュメントで使えない</strong>：これが最も多い失敗です。目的がドキュメント連携なら、Google AI Pro以上か、WorkspaceのBusiness Standard以上が必要です。契約前に公式ヘルプの対象プラン一覧を確認してください。</p>
+<p><strong>機密情報をそのまま入れる</strong>：社内の機密資料や顧客の個人情報をそのまま入れるのは避け、社内のAI利用ルールに従ってください。</p>
+<p><strong>AIの要約を原文確認なしで使う</strong>：要約は便利ですが、数字や固有名詞の誤りが混ざることがあります。共有する前に原文で確認してください。</p>
+<p><strong>スマホでドキュメント連携を期待する</strong>：ドキュメントでの文章作成はデスクトップ版のみ、とされています。スマホではGeminiアプリでのチャット中心の使い方になります。</p>
+<h2>チェックリスト：始める前に確認すること</h2>
+<ul><li><input type="checkbox" disabled>自分のプランでドキュメント内のGeminiが使えるか確認したか</li></ul><ul><li><input type="checkbox" disabled>「Gemini アプリ アクティビティ」がオンになっているか</li></ul><ul><li><input type="checkbox" disabled>仕事用アカウントの管理者が連携を許可しているか</li></ul><ul><li><input type="checkbox" disabled>機密情報や個人情報を入れていないか</li></ul><ul><li><input type="checkbox" disabled>数字・日付は原文で確認したか</li></ul>
+<h2>まとめ</h2>
+<p>Geminiのドキュメント連携は、Googleのサービスを普段から使っている人にとって最も手軽な時短手段です。ただし、ドキュメント内で文章作成を使うにはGoogle AI Pro以上かWorkspaceのBusiness Standard以上が必要で、安いプランでは使えません。この条件さえ押さえれば、下書き・推敲・要約をドキュメントの中で完結させられます。</p>
+<p>料金や対象プランは変わることがあるため、契約前に公式サイトとヘルプで最新情報を確認してください。</p>
+<h2>出典</h2>
+<ul><li>Google Gemini 公式料金ページ（gemini.google）— 2026年10月27日時点の個人向けプラン・料金</li></ul><ul><li>Gemini アプリ ヘルプ — Gmail・ドキュメント・ドライブとの連携、アクティビティ設定</li></ul><ul><li>GoogleドキュメントのGemini（公式紹介ページ）— サイドパネルでできること、対象プラン</li></ul><ul><li>Geminiの使い方（2026年10月27日時点の公式情報をまとめた解説記事）: <a href="https://manabi-choice.jp/articles/gemini-how-to-use/">https://manabi-choice.jp/articles/gemini-how-to-use/</a></li></ul><ul><li>Geminiの評判とGoogleドキュメントでの文章作成・料金・データの扱い（2026年11月4日調査）: <a href="https://abin.co.jp/know-how/gemini-hyouban/">https://abin.co.jp/know-how/gemini-hyouban/</a></li></ul>
+<p>※料金・対象プラン・機能は変更されることがあります。契約前に必ず公式ページでご確認ください。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="chatgpt-beginner-guide.html">ChatGPTの使い方【日本語・初心者向け】登録から最初の仕事活用まで</a></li><li><a href="chatgpt-plans-pricing.html">ChatGPTの有料プランの違いと料金</a></li><li><a href="claude-long-text-guide.html">Claudeの使い方【長文・文章作成向け】無料と有料の違いと使い分け</a></li><li><a href="perplexity-research-guide.html">Perplexityの使い方【調べ物・リサーチ向け】出典つきで正確に調べる方法</a></li><li><a href="notion-ai-task-management.html">Notion AIで仕事を整理・タスク管理する方法</a></li><li><a href="microsoft-365-copilot-guide.html">Microsoft 365 Copilotの仕事活用｜Word・Outlook・Teamsでの使い方と料金</a></li><li><a href="chatgpt-gpts-guide.html">ChatGPTのGPTs自作ガイド｜作り方と2026年12月11日の提供終了・プラグインへの移行</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

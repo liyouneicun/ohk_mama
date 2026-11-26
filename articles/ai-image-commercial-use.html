@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI画像生成の商用利用と著作権・注意点｜ChatGPT・Gemini・Adobe Fireflyの違い | AI仕事術ラボ</title>
+<meta name="description" content="AI画像生成の商用利用と著作権を解説。ChatGPT・Gemini・Adobe Fireflyの商用可否の違い、出力の権利の考え方、既存作品との類似リスク、社内利用の注意点と公開前チェックリストまで整理します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">画像・動画・制作</span><time datetime="2026-11-26">2026-11-26</time></div>
+<h1>AI画像生成の商用利用と著作権・注意点｜ChatGPT・Gemini・Adobe Fireflyの違い</h1>
+<p>AIで作った画像を、広告やWebサイト、社内資料に使いたい場面が増えています。「商用利用できる」と聞いても、どの道具なら安心か、どこまでが自分のものになるかは、道具ごとに違います。この記事では、ChatGPT、Gemini、Adobe Fireflyの商用可否の違い、著作権の考え方、社内利用の注意点まで解説します。料金・仕様・規約は変更が速いため、公開の前には必ず各サービスの公式ページで確認してください。確認時点は2026年11月26日です。本記事は一般的な解説であり、法律相談ではありません。個別の案件は専門家にご相談ください。</p>
+<h2>まず結論：商用の可否は「道具」と「使い方」で決まる</h2>
+<p>AI画像の商用利用で、最初に分けて考えるのは2つです。1つ目は、道具の規約が商用利用を認めているか。2つ目は、作った画像が他人の権利を侵害していないかです。1つ目が大丈夫でも、2つ目で問題になる場合があります。代表的な3つの道具の違いは、次のとおりです。</p>
+<table><thead><tr><th style="text-align:left">道具</th><th style="text-align:left">商用利用の考え方</th><th style="text-align:left">特徴</th></tr></thead><tbody><tr><td style="text-align:left">ChatGPT（画像生成）</td><td style="text-align:left">出力の権利は利用者に譲渡される。商用利用は規約上可能と読める</td><td style="text-align:left">規約上は利用者が出力を所有する。ただし出力が唯一のものではない</td></tr><tr><td style="text-align:left">Gemini</td><td style="text-align:left">Google利用規約は商用利用を禁じていない。Googleは生成物の所有権を主張しない</td><td style="text-align:left">商用を理由にした制限は規約に書かれていない。責任は使う側にある</td></tr><tr><td style="text-align:left">Adobe Firefly</td><td style="text-align:left">商用利用に適した安全なモデルとして設計されている</td><td style="text-align:left">ライセンス取得済み・パブリックドメインの素材で学習。Content Credentials付き</td></tr></tbody></table>
+<p>どの道具も「商用利用は一切できない」わけではありません。違いは、学習データの出所と、権利の扱いがどこまで明確かです。広告や商品パッケージのような、社外に出て長く使われる画像ほど、学習データの出所が明確な道具を選ぶのが安全です。</p>
+<h2>著作権の基本：AI生成物と既存作品の関係</h2>
+<p>日本の著作権法では、著作物は「思想又は感情を創作的に表現したもの」とされています。AIが作った画像に、人の創作的な表現がどれだけ入っているかで、著作物として保護されるかどうかが変わります。文化庁の「AIと著作権に関する考え方について」では、生成物の著作物性や、既存作品との類似による侵害の可能性について、段階ごとに考え方が示されています。</p>
+<p>実務で押さえるポイントは、次の3つです。</p>
+<ol><li><strong>生成物が既存作品に似すぎていないか</strong>：有名なキャラクターや作品の構図・表現をそのまま再現した画像は、著作権侵害に当たり得るとされています。作風が似ているだけと、創作的表現が直接感じ取れるほど似ている場合は別です</li></ol><ol><li><strong>プロンプトに入れた言葉が問題にならないか</strong>：特定の作家名や作品名、ブランド名を入れて「そのままの絵」を作らせる使い方は、侵害のリスクを高めます</li></ol><ol><li><strong>AI生成物に著作権が生じるかは別問題</strong>：規約で出力の権利が利用者に譲渡されても、法律上その画像に著作権が発生するとは限りません</li></ol>
+<p>つまり、「商用利用できる」と「自分の著作物になる」は別の話です。社外に出す画像は、似すぎていないか、人の目で確認する工程を入れてください。</p>
+<h2>ChatGPTの画像生成：出力の権利は利用者に譲渡される</h2>
+<p>OpenAIの利用規約では、入力に対する所有権は利用者が保持し、出力は利用者が所有すると定められています。OpenAIは、出力に関する権利がある場合は、それらすべてを利用者に譲渡するとしています。2026年1月1日発効の利用規約の日本語版でも、同じ趣旨の条文があります。</p>
+<p>ただし、2つの限定があります。1つ目は、「適用される法律で認められる範囲において」という条件です。OpenAIが権利を主張しないことと、法律上その画像に著作権が生じることは別です。2つ目は、「出力は唯一のものではない」という注意です。同じような指示を出した別の利用者が、似た画像を受け取る可能性があります。ロゴやブランドの顔になる画像を、ChatGPTだけで作るのは避けた方が安全です。</p>
+<h2>Geminiの画像生成：Googleは所有権を主張しない</h2>
+<p>Geminiで作った画像や文章を商用に使うこと自体は、Googleの利用規約で禁止されていません。2026年7月30日に発効したGoogle利用規約の日本版には、商用利用をはっきり許可する条文も、禁止する条文も見当たらないと、規約を確認した解説記事では整理されています。利用規約には、Googleの一部のサービスはユーザーによるオリジナルコンテンツの生成を許可しており、Googleがそのコンテンツに対する所有権を主張することはない、と書かれています。</p>
+<p>ただし、責任は使う側にあります。Geminiのヘルプでは、第三者の著作権やプライバシーの権利を侵害しないよう求め、生成されたコンテンツを公開・使用する前に自分自身で検証して慎重に判断するよう案内しています。Googleが出力の正しさや権利関係を保証してくれるわけではありません。社員が個人アカウントで業務に使う場合は、個人アカウントと会社契約で規約の適用と責任の分担が変わる場合があるため、会社として使う道具は会社のアカウントや契約で使うのが基本です。</p>
+<h2>Adobe Firefly：商用利用に適した安全なモデル</h2>
+<p>Adobe Fireflyは、商用利用に適した安全な生成AIモデルとして設計されています。Adobeの公式ページによると、FireflyのモデルはAdobe Stockのライセンス取得済みコンテンツと、著作権の保護期間が終了したパブリックドメインのコンテンツを使って学習されており、アドビはユーザーの個人コンテンツや生成されたコンテンツをトレーニングに使っていません。Fireflyモデルで生成したコンテンツは、すべて安全に商用利用できるとされています。生成物には、作成過程でAIが使われたことを示すContent Credentialsが付きます。GoogleやOpenAIなどのパートナーモデルは、Adobe独自モデルと扱いが違う場合があるため、使うモデルごとに商用の可否を確認してください。</p>
+<h2>社内利用の注意点</h2>
+<p>社内でAI画像を使うときは、規約の確認に加えて、次の5点に気をつけてください。</p>
+<ol><li><strong>有名キャラクターやブランド名をプロンプトに入れない</strong>：特定の作品やブランドを再現する指示は、侵害のリスクを高めます</li></ol><ol><li><strong>人物の顔や実在の人物を生成しない</strong>：実在の人物に似た画像や、他人の写真を元にした生成は、肖像権やプライバシーの問題になります</li></ol><ol><li><strong>ロゴや商標はAIに作らせない</strong>：AI生成のロゴは、他社の商標と似るリスクがあり、商標登録もしにくくなります</li></ol><ol><li><strong>AI利用の開示を確認する</strong>：取引先の契約や発注仕様に、AI利用の申告が定められている場合があります。納品前に仕様書を読み直してください</li></ol><ol><li><strong>社内ルールを先に決める</strong>：使ってよい道具、上げてよい情報、公開前の確認担当を、社内で決めておきます。個人アカウントでの業務利用は避けます</li></ol>
+<h2>公開前のチェックリスト</h2>
+<p>AI画像を社外に出す前に、次のチェックリストで確認してください。</p>
+<ul><li><input type="checkbox" disabled>使った道具とモデルの商用可否を、公式ページで確認した</li></ul><ul><li><input type="checkbox" disabled>有名キャラクターや作品、ブランド名をプロンプトに入れていない</li></ul><ul><li><input type="checkbox" disabled>既存の作品や広告と似すぎていないか、人の目で見た</li></ul><ul><li><input type="checkbox" disabled>ロゴや商標として使っていない</li></ul><ul><li><input type="checkbox" disabled>実在の人物に似ていないか確認した</li></ul><ul><li><input type="checkbox" disabled>取引先の仕様書にAI利用の申告ルールがないか確認した</li></ul><ul><li><input type="checkbox" disabled>必要に応じて、AIで生成したことを明記した</li></ul><ul><li><input type="checkbox" disabled>生成した画像とプロンプトを、社内で保管した</li></ul>
+<p>画像とプロンプトを保管しておくと、後から「どこで作ったか」「何を指示したか」を説明できます。トラブルが起きたときの証拠にもなります。</p>
+<h2>まとめ</h2>
+<ul><li>商用の可否は、道具の規約と、作った画像が他人の権利を侵害していないかの2つで決まる</li></ul><ul><li>ChatGPTは、出力の権利が利用者に譲渡される。ただし出力は唯一のものではない</li></ul><ul><li>Geminiは、Google利用規約が商用を禁じておらず、Googleは所有権を主張しない。責任は使う側にある</li></ul><ul><li>Adobe Fireflyは、ライセンス取得済み・パブリックドメインの素材で学習した、商用利用に適したモデル</li></ul><ul><li>有名キャラクターやブランド名をプロンプトに入れず、既存作品と似すぎていないか人の目で確認する</li></ul><ul><li>ロゴや商標はAIに作らせず、社内ルールと取引先の仕様書を先に確認する</li></ul><ul><li>公開前にチェックリストで確認し、画像とプロンプトを保管する</li></ul>
+<p>次にAI画像を使うときは、まず使う道具の公式ページで商用の可否を確認し、公開前のチェックリストを1枚通してください。規約の確認は、トラブルを防ぐ一番安い保険です。</p>
+<h2>出典</h2>
+<ul><li>OpenAI利用規約（出力の所有権は利用者に譲渡されること、出力が唯一でないことを確認）: <a href="https://openai.com/policies/terms-of-use/">https://openai.com/policies/terms-of-use/</a></li></ul><ul><li>Adobe Firefly（商用利用に適したモデル、学習データの出所、Content Credentialsを確認）: <a href="https://www.adobe.com/jp/products/firefly.html">https://www.adobe.com/jp/products/firefly.html</a></li></ul><ul><li>文化庁著作権課「AIと著作権に関する考え方について」（素案・令和6年1月23日時点版）（生成物の著作物性、既存作品との類似による侵害の考え方を確認）: <a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000267589">https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000267589</a></li></ul><ul><li>Geminiの商用利用｜個人アカウントと会社契約の違い（Google利用規約の商用利用の扱い、所有権の定め、責任の所在を確認）: <a href="https://coplus-one.jp/gemini-shoyo-riyou/">https://coplus-one.jp/gemini-shoyo-riyou/</a></li></ul>
+<p>※料金・仕様・規約は変更されることがあります。公開の前に各サービスの公式ページで最新情報を確認してください。本記事に確認できなかった細かな条件は断定せず、公式確認を前提としています。本記事は一般的な解説であり、法律相談ではありません。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

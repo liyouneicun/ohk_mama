@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIでメール返信を作るプロンプト例文集 | AI仕事術ラボ</title>
+<meta name="description" content="ビジネスメールの返信をAIで作るためのプロンプト例文集。お礼・謝罪・日程調整・催促など10パターン分のコピーして使える依頼文と、使う際の注意点を紹介します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">業務タスク別活用</span><time datetime="2026-11-24">2026-11-24</time></div>
+<h1>AIでメール返信を作るプロンプト例文集</h1>
+<p>ビジネスメールの返信は、内容自体は単純でも「文面を考える時間」が積み重なって負担になります。この作業は生成AIが得意な分野のひとつです。この記事では、生成AIにそのまま貼って使えるプロンプト（依頼文）を10パターン分紹介します。</p>
+<p>前提は1つだけです。AIの出力は「下書き」であり、送信前に固有名詞・日時・金額を必ず人間が確認してください。個人情報や機密情報はプロンプトに含めないでください。</p>
+<h2>プロンプトの基本形</h2>
+<p>どのパターンでも、次の5要素を含めると出力の手直しが減ります。</p>
+<blockquote><p>あなたはビジネスメールの作成を手伝ってください。
+〇〇
+〇〇
+〇〇、〇〇
+丁寧なビジネス文
+件名も付ける／300字以内 など</p></blockquote>
+<p>以下の10パターンは、この基本形を場面別に具体化したものです。「〇〇」の部分を自分の状況に置き換えて使ってください。</p>
+<h2>パターン1：お礼メール</h2>
+<blockquote><p>先日の打ち合わせへのお礼メールを作成してください。相手は取引先の担当者様です。含めたい内容：時間をいただいたことへの感謝、議題が明確になったこと、次回は当社から資料を送付すること。丁寧なトーンで、件名も付けてください。</p></blockquote>
+<p>ポイント：何への感謝かを具体的に1つ入れると、形式的に見えにくくなります。</p>
+<h2>パターン2：謝罪メール（軽微なミス）</h2>
+<blockquote><p>資料の送付が遅れたことへの謝罪メールを作成してください。相手は社外の取引先です。含めたい内容：遅延のお詫び、原因は当社の確認不足であること、本日中に送付すること。言い訳が長くならないよう、簡潔で誠実なトーンにしてください。</p></blockquote>
+<p>ポイント：原因と再発防止を書きすぎると長くなります。「簡潔に」と明示するのがコツです。重大なトラブルの謝罪はAIの下書きに頼らず、必ず上長と文面を確認してください。</p>
+<h2>パターン3：日程調整の返信</h2>
+<blockquote><p>会議の日程調整への返信メールを作成してください。提示された候補は「12日14時」「13日10時」「15日16時」で、当方の都合がよいのは13日10時です。含めたい内容：候補提示への感謝、希望日時の回答、所要時間の確認。件名も付けてください。</p></blockquote>
+<p>ポイント：候補日時はコピー＆ペーストで正確に渡してください。AIに日時を推測させないことが重要です。</p>
+<h2>パターン4：依頼・お願いメール</h2>
+<blockquote><p>他部署の担当者へ、データ集計をお願いするメールを作成してください。含めたい内容：必要なデータは月別の売上表、期限は今週金曜日、形式はExcel希望。相手の負担に配慮した丁寧なトーンで、期限が難しい場合の相談も可能だと添えてください。</p></blockquote>
+<p>ポイント：「難しい場合は相談可能」と添える一文を指示すると、圧迫感の少ない文面になりやすくなります。</p>
+<h2>パターン5：催促メール（角を立てずに）</h2>
+<blockquote><p>先週送付した見積書について、確認状況をうかがう催促メールを作成してください。相手は取引先の担当者様です。催促色が強くなりすぎないよう、「ご多忙のところ恐れ入ります」という配慮を含め、返信期限は設けず柔らかいトーンにしてください。</p></blockquote>
+<p>ポイント：催促はトーン指定が最も効く場面です。「柔らかく」「期限を設けない」と具体的に指示してください。</p>
+<h2>パターン6：断り・辞退メール</h2>
+<blockquote><p>セミナー登壇の依頼をお断りするメールを作成してください。理由は当日の業務都合とだけ伝え、詳細には触れないでください。含めたい内容：依頼への感謝、辞退のお詫び、今後の機会への前向きな一文。件名も付けてください。</p></blockquote>
+<p>ポイント：断る理由をAIに創作させないでください。伝える範囲は人間が決め、その範囲だけをプロンプトに書きます。</p>
+<h2>パターン7：資料送付メール</h2>
+<blockquote><p>依頼されていた製品資料を送付するメールを作成してください。含めたい内容：添付資料は2点（概要資料と価格表）、不明点があれば問い合わせ可能であること。簡潔なトーンで、件名も付けてください。</p></blockquote>
+<p>ポイント：添付の点数は正確に書き、実際の添付と文面が食い違わないか送信前に照合してください。</p>
+<h2>パターン8：会議後のお礼＋議事共有メール</h2>
+<blockquote><p>本日の会議への参加お礼と、決定事項を共有するメールを作成してください。決定事項は次の3点です。含めたい内容：参加への感謝、決定事項の列挙、次回までの宿題は各担当が金曜までに提出すること。</p></blockquote>
+<p>ポイント：決定事項は要約済みの箇条書きを貼って渡すと、AIが内容を変えてしまうリスクが減ります。</p>
+<h2>パターン9：社内報告メール</h2>
+<blockquote><p>上司への業務進捗報告メールを作成してください。進捗は次の通りです。構成は「結論→進捗→課題→来週の予定」の順にし、全体で400字以内にまとめてください。</p></blockquote>
+<p>ポイント：構成順と文字数を指定すると、そのまま使える形に近づきます。数字は貼ったメモと一致しているか必ず照合してください。</p>
+<h2>パターン10：英語メールの日本語下書きからの作成</h2>
+<blockquote><p>次の日本語の内容をもとに、英語のビジネスメールを作成してください。あわせて、作成した英語文の日本語訳も下に付けてください。
+来週のオンライン会議の日程を確認したい。資料は事前に共有する。</p></blockquote>
+<p>ポイント：日本語訳を同時に出力させることで、英語が得意でなくても内容の確認ができます。ただし固有名詞や契約に関わる表現は、英語に堪能な人や公式な翻訳での確認を別途行ってください。</p>
+<h2>出力をそのまま使える形にする修正指示集</h2>
+<p>最初の出力がイメージと違うときは、新しく作り直すより修正指示を重ねる方が速くなります。</p>
+<ul><li>「もっと短く、200字以内にしてください」</li></ul><ul><li>「冒頭に結論を1文追加してください」</li></ul><ul><li>「敬語をもう一段丁寧にしてください」</li></ul><ul><li>「件名をあと3案出してください」</li></ul><ul><li>「箇条書きの部分はそのままに、文章部分だけ直してください」</li></ul>
+<p>特に最後の指示は、AIが数字や箇条書きを書き換えてしまう事故を防ぐのに有効です。</p>
+<h2>使う際の注意点</h2>
+<ul><li>[] 人名・会社名・日時・金額が正しいか</li></ul><ul><li>[] 宛先と本文の相手が一致しているか</li></ul><ul><li>[] 添付ファイルの記載と実際の添付が一致しているか</li></ul><ul><li>[] 個人情報・機密情報をプロンプトに入れていないか</li></ul><ul><li>[] 勤務先のAI利用ルールに反していないか</li></ul><ul><li>[] 謝罪・契約・金銭に関わるメールは上長や関係者に確認したか</li></ul>
+<p>AIは文面作りを速くしますが、内容の責任は送信者にあります。このチェックを通してから送信する運用を固定してください。</p>
+<h2>まとめ</h2>
+<ul><li>プロンプトは「相手・目的・内容・トーン・条件」の5要素で安定する</li></ul><ul><li>場面別の型を使えば、メール作成のたびにゼロから考えなくて済む</li></ul><ul><li>修正は作り直しではなく指示を重ねる方が速い</li></ul><ul><li>送信前の事実確認チェックは省略しない</li></ul>
+<p>まずは明日送るメール1通で、パターンを1つ試してみてください。</p>
+<h2>出典</h2>
+<ul><li>ChatGPTの料金・プラン（無料プランで本記事の利用が可能。公式料金ページの表示をもとに整理）: <a href="https://resurrec.co.jp/chatgpt-pricing/">https://resurrec.co.jp/chatgpt-pricing/</a></li></ul><ul><li>Claudeの料金プラン（メール作成に使える生成AIの例として参照）: <a href="https://apptime.co.jp/media/claude-pricing-plans/">https://apptime.co.jp/media/claude-pricing-plans/</a></li></ul>
+<p>※各サービスの料金・機能は変更されることがあります。本記事のプロンプトは特定サービスの有料機能を前提とせず、無料プランのチャット機能で使える形にしています。具体的な利用上限など確認できなかった数値は断定していません。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="ai-meeting-minutes.html">AI議事録の自動作成 手順とコツ</a></li><li><a href="ai-excel-efficiency.html">ChatGPTでExcelを効率化する方法</a></li><li><a href="ai-slides-documents.html">AIで仕事の資料・スライドを作る方法</a></li><li><a href="chatgpt-pdf-summary.html">ChatGPTでPDF・長文資料を要約・読み解く方法</a></li><li><a href="ai-english-email-translation.html">AIで英文メール・翻訳を仕事で使う方法｜DeepLとChatGPTの使い分け</a></li><li><a href="chatgpt-data-analysis.html">ChatGPTでデータ分析・グラフ作成する方法｜CSV・Excelの読み込みと誤りを防ぐ確認手順</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPTでPDF・長文資料を要約・読み解く方法 | AI仕事術ラボ</title>
+<meta name="description" content="ChatGPTでPDFや長文資料を要約・読み解く方法を解説。添付の手順、目的・読み手・残す項目の指定、分割要約、数字や決定事項の照合チェックまで、公式ヘルプで裏取りできる範囲で整理します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">業務タスク別活用</span><time datetime="2026-11-26">2026-11-26</time></div>
+<h1>ChatGPTでPDF・長文資料を要約・読み解く方法</h1>
+<p>分厚い資料が届いたとき、最初から全部読む時間はなかなかありません。ChatGPTにPDFや長文資料を渡して要約させると、全体像を短時間でつかめます。ただし「要約して」とだけ頼むと、判断に必要な情報が抜け落ちることがあります。この記事では、OpenAIの公式ヘルプで確認できる添付の仕組みを土台に、抜け漏れを減らす頼み方と、要約をそのまま信じないための確認手順まで解説します。仕様は変更が速いため、使う前に必ず公式ヘルプで最新の案内を確認してください。確認時点は2026年11月26日です。</p>
+<h2>まず結論：要約は「目的・読み手・残す項目」の3点セットで頼む</h2>
+<p>ChatGPTの要約の出来は、指示の具体さで大きく変わります。最低限、次の3つを添えて頼んでください。</p>
+<table><thead><tr><th style="text-align:left">指定するもの</th><th style="text-align:left">例</th></tr></thead><tbody><tr><td style="text-align:left">目的</td><td style="text-align:left">次の会議で導入を判断するため</td></tr><tr><td style="text-align:left">読み手</td><td style="text-align:left">資料をまだ読んでいない部長</td></tr><tr><td style="text-align:left">残す項目</td><td style="text-align:left">費用、日程、未決事項、反対意見、次の行動</td></tr></tbody></table>
+<p>「要約して」だけだと、ChatGPTが「何を大事とみなすか」を自分で決めてしまいます。判断材料として使う要約では、結論だけでなく、費用の条件、まだ決まっていないこと、反対意見を残すよう指定するのがポイントです。反対意見は、誰が何に反対しているかまで残すよう頼みます。</p>
+<h2>資料の渡し方：添付・貼り付け・分割の3通り</h2>
+<p>長文をChatGPTに渡す方法は、次の3つに分けると迷いません。</p>
+<table><thead><tr><th style="text-align:left">方法</th><th style="text-align:left">向く資料</th><th style="text-align:left">注意点</th></tr></thead><tbody><tr><td style="text-align:left">ファイルを添付する</td><td style="text-align:left">PDF、Word、テキストファイルなど</td><td style="text-align:left">添付の可否や回数はプランや設定で変わる</td></tr><tr><td style="text-align:left">文章を貼り付ける</td><td style="text-align:left">メール、短めの記事、議事メモ</td><td style="text-align:left">長すぎると入力欄に収まらない</td></tr><tr><td style="text-align:left">分割して渡す</td><td style="text-align:left">数十ページの報告書、仕様書</td><td style="text-align:left">全部渡すまで要約を待たせる指示が必要</td></tr></tbody></table>
+<p>OpenAIの公式ヘルプによると、PDFやDOCX、TXTなどの文書ファイルを添付して内容について質問できます。文書ファイルの添付は無料プランと有料プランのどちらでも使えるとされていますが、プランごとの上限やアカウント設定の対象になります。1ファイルの上限は、文書・テキストファイルで512MBまで、テキスト・文書は1ファイル200万トークンまでとされています。トークンは文章を処理するときの単位で、ページ数とは一致しません。</p>
+<p>添付するときは、まず社内ルールを確認してください。個人情報や社外秘を含む資料は、そのまま添付してよいか事前に確かめます。必要な箇所だけを抜き出す、名前などを伏せる、といった一手間を入れてから渡すのが安全です。</p>
+<h3>長い資料は「分割→統合」で要約する</h3>
+<p>一度に扱いにくい長文は、次の3段階で整理します。</p>
+<ol><li>章や見出しごとに分けて送る</li></ol><ol><li>各部分を同じ形式で要約させる</li></ol><ol><li>最後に複数の要約を統合させる</li></ol>
+<p>分割するときは「第1部／全3部」のように番号を付け、全部渡すまでは要約を待つよう伝えます。途中で要約を始められると、後半の内容が反映されません。各部分の要約は、結論・費用・未決事項・次の行動といった同じ項目でそろえると、最後の統合が楽になります。</p>
+<h2>そのまま使える要約プロンプト</h2>
+<p>次のを書き換えて、資料と一緒に渡してください。</p>
+<blockquote><p>添付した資料だけを使って要約してください。
+次の会議で、提案を進めるか判断するため
+資料をまだ読んでいない部長</p>
+<p>・最初に結論を3行
+・その後、費用／日程／未決事項／反対意見／次の行動を表にする
+・各項目に、根拠の見出し名とページ番号を添える
+・ページ番号が分からない場合は、見出し名や段落の冒頭を示す</p>
+<p>・資料にない数字や評価は足さない
+・決定、提案、希望、目標、未確認を区別する
+・費用は税の扱い、対象期間、含まれない費用も残す
+・反対意見は、誰が何に反対しているか残す
+・記載がないことは「資料に記載なし」、読めない所は「読み取り未確認」と書く
+・最後に、この要約で省いた主な項目を挙げる</p></blockquote>
+<p>「資料にない数字は足さない」「分からないものは分からないと書く」という指示が重要です。AIは空白を埋めたがるため、書かれていない費用や期限を推測で補うことがあります。最後の「省いた項目を挙げる」一文で、要約の穴がどこにあるかも見えるようになります。</p>
+<h2>資料の種類別：何を残すか</h2>
+<p>資料によって、残すべき項目は変わります。目的に合わせて表の項目を入れ替えてください。</p>
+<table><thead><tr><th style="text-align:left">資料の種類</th><th style="text-align:left">残したい項目</th></tr></thead><tbody><tr><td style="text-align:left">提案書・見積書</td><td style="text-align:left">結論、費用と税の扱い、対象期間、含まれない費用、期限</td></tr><tr><td style="text-align:left">会議資料・議事録</td><td style="text-align:left">決まったこと、未決事項、担当者、期限、反対意見</td></tr><tr><td style="text-align:left">仕様書・マニュアル</td><td style="text-align:left">全体の結論、章ごとの要点、手順の注意点、原文に戻る場所</td></tr><tr><td style="text-align:left">調査レポート</td><td style="text-align:left">結論、根拠となる数字、調査の対象と期間、注意点</td></tr><tr><td style="text-align:left">契約書・規約</td><td style="text-align:left">期限、金額、解約の条件、守るべき義務、例外の条項</td></tr></tbody></table>
+<p>契約書や規約の要約は、判断の入口として使ってください。最終的な判断は、要約ではなく原文で確認するのが基本です。AIの要約で法的な判断をそのまま決める使い方は避けてください。</p>
+<h2>要約の確認：数字・日付・決定事項は原文で照合する</h2>
+<p>要約が出てきたら、そのまま使わず、次の3点を原文で確かめます。</p>
+<ol><li><strong>数字と日付</strong>：金額、数量、期限が原文と合っているか。桁や単位の間違いがないか</li></ol><ol><li><strong>決定と未決の区別</strong>：「決まったこと」になっているものが、本当に決定なのか。提案や希望が決定にすり替わっていないか</li></ol><ol><li><strong>抜け落ち</strong>：原文の「未定」「ただし」「反対」といった箇所を読み、要約にない大切な情報がないか</li></ol>
+<p>要約の一文ごとに、根拠となる見出しや段落を探すのが確実です。根拠の表示自体が正しいかも確認してください。図表が含まれるPDFでは、表や図が読み取れていない場合があります。重要な表や図は元のPDFを開き、金額・単位・注記を人が確かめてください。読めない箇所を推測で埋めず、場所を示してもらうよう頼みます。</p>
+<h2>失敗しやすい使い方と対策</h2>
+<p>よくある失敗は3つあります。</p>
+<p>1つ目は、<strong>「要約して」だけで判断に使うこと</strong>です。短い要約では、費用や反対意見が省かれることがあります。判断に使うときは、3行の結論の後に費用や未決事項の表を付ける形にしてください。</p>
+<p>2つ目は、<strong>要約を全文の代わりにすること</strong>です。指定付きの要約でも省略はあり、全文の代わりにはなりません。大事な場面では、要約で全体像をつかんだ後に、根拠の段落だけ原文で読む使い方をしてください。</p>
+<p>3つ目は、<strong>スキャンしたPDFをそのまま渡すこと</strong>です。文字として読み取れない画像だけのPDFでは、内容がうまく読めない場合があります。読み取りがうまくいかないときは、資料の提供元に文字データの版があるか確認するか、必要なページだけテキストで抜き出して渡してください。</p>
+<h2>まとめ</h2>
+<ul><li>要約は「目的・読み手・残す項目」の3点セットで頼む</li></ul><ul><li>資料の渡し方は、添付・貼り付け・分割の3通りを使い分ける</li></ul><ul><li>長い資料は「分割→統合」で、同じ形式の要約を重ねる</li></ul><ul><li>「資料にない数字は足さない」「分からないものは分からないと書く」を必ず入れる</li></ul><ul><li>数字・日付・決定事項は原文で照合し、要約を全文の代わりにしない</li></ul><ul><li>社外秘や個人情報は、添付してよいか社内ルールを先に確認する</li></ul>
+<p>まずは手元の資料1件で、上のプロンプトをそのまま試してください。うまくいった頼み方はテンプレートとして残すと、次回からの時短になります。</p>
+<h2>出典</h2>
+<ul><li>OpenAI公式ヘルプ「Uploading files and audio to ChatGPT」（PDF・DOCX・TXTなどの添付、無料・有料プランでの利用可否、1ファイル512MB・文書200万トークンの上限を確認）: <a href="https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt">https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt</a></li></ul><ul><li>ChatGPTで長い資料・PDFを要約する方法（目的・読み手・残す項目の指定、分割要約、要約の確認手順を確認）: <a href="https://www.aiyoroz.jp/guides/chatgpt-youyaku">https://www.aiyoroz.jp/guides/chatgpt-youyaku</a></li></ul><ul><li>ChatGPTで長文を要約する方法（長文の渡し方3通りとコピペ用プロンプトを確認）: <a href="https://note.com/mild_ixora6330/n/n8c56563bc1cc">https://note.com/mild_ixora6330/n/n8c56563bc1cc</a></li></ul>
+<p>※仕様・上限は変更されることがあります。使う前にOpenAIの公式ヘルプで最新情報を確認してください。本記事に確認できなかった細かな上限や回数は断定せず、公式確認を前提としています。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="ai-email-reply-prompts.html">AIでメール返信を作るプロンプト例文集</a></li><li><a href="ai-meeting-minutes.html">AI議事録の自動作成 手順とコツ</a></li><li><a href="ai-excel-efficiency.html">ChatGPTでExcelを効率化する方法</a></li><li><a href="ai-slides-documents.html">AIで仕事の資料・スライドを作る方法</a></li><li><a href="ai-english-email-translation.html">AIで英文メール・翻訳を仕事で使う方法｜DeepLとChatGPTの使い分け</a></li><li><a href="chatgpt-data-analysis.html">ChatGPTでデータ分析・グラフ作成する方法｜CSV・Excelの読み込みと誤りを防ぐ確認手順</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

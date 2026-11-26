@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft 365 Copilotの仕事活用｜Word・Outlook・Teamsでの使い方と料金 | AI仕事術ラボ</title>
+<meta name="description" content="Microsoft 365 CopilotをWord・Outlook・Teams・Excel・PowerPointで仕事に使う方法を解説。無料のCopilot Chatとの違い、法人向け料金の考え方、最初に試す5つの使い方、表示されないときの確認点まで整理します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">ツール別ガイド</span><time datetime="2026-11-26">2026-11-26</time></div>
+<h1>Microsoft 365 Copilotの仕事活用｜Word・Outlook・Teamsでの使い方と料金</h1>
+<p>「Copilot」という言葉は、いくつもの製品に使われています。ブラウザで無料で使えるチャットもあれば、WordやOutlook、Teamsの中で社内のメールや会議を参照して働く法人向けのAIもあります。この記事でいうMicrosoft 365 Copilotは、後者の「有料ライセンスで業務データまで使える仕事向けのCopilot」です。無料版との違い、法人向け料金の考え方、アプリ別の使い方、最初に試す手順まで、公式の価格ページと解説で確認できる範囲で整理します。料金・仕様は変更が速いため、導入の前には必ずMicrosoftの公式ページで確認してください。確認時点は2026年11月26日です。</p>
+<h2>まず結論：「どのCopilotか」を最初に見分ける</h2>
+<p>Copilotには、大きく3つの顔があります。使う前に、自分がどれを使っているか確認してください。</p>
+<table><thead><tr><th style="text-align:left">種類</th><th style="text-align:left">主な対象</th><th style="text-align:left">できることの目安</th><th style="text-align:left">料金の目安</th></tr></thead><tbody><tr><td style="text-align:left">Microsoft Copilot（個人向け）</td><td style="text-align:left">個人</td><td style="text-align:left">Web検索をもとにした文章作成や情報収集</td><td style="text-align:left">無料（上位機能は有料プラン）</td></tr><tr><td style="text-align:left">Microsoft 365 Copilot Chat</td><td style="text-align:left">Microsoft 365を契約している法人</td><td style="text-align:left">職場アカウントで使えるチャット。回答の根拠はWeb情報が中心</td><td style="text-align:left">追加料金なし（エージェントは従量課金の場合あり）</td></tr><tr><td style="text-align:left">Microsoft 365 Copilot（有料ライセンス）</td><td style="text-align:left">法人</td><td style="text-align:left">社内文書・メール・会議を参照し、Word・Excel・PowerPoint・Outlook・Teamsの中で直接作業する</td><td style="text-align:left">企業向けアドオンは1ユーザー月額30ドル（年払い）</td></tr></tbody></table>
+<p>Microsoftの公式価格ページでは、企業向けのMicrosoft 365 Copilotアドオンが1ユーザー月額30ドル（年払い）と案内されています。ただしこれは既存のMicrosoft 365プランに追加するライセンスの料金で、元のプランの料金は別に要ります。300ユーザーまでの組織向けには、別の中小企業向けプラン（Copilot Business）も用意されています。日本円の金額や割引は販売経路や時期で変わるため、契約前に公式の価格ページで確認してください。</p>
+<p>「無料のCopilotを使っているのに、社内のファイルが参照されない」のは不具合ではなく、仕様の違いである場合がほとんどです。業務データの自動参照とアプリ内の全機能は、有料ライセンスの範囲です。</p>
+<h2>アプリ別：どこで何を頼むか</h2>
+<p>Microsoft 365 Copilotは、Word・Excel・PowerPoint・Outlook・Teamsという普段のツールの中で働きます。アプリごとの得意な作業は次のとおりです。</p>
+<table><thead><tr><th style="text-align:left">アプリ</th><th style="text-align:left">主な頼み方</th><th style="text-align:left">向く作業</th></tr></thead><tbody><tr><td style="text-align:left">Word</td><td style="text-align:left">下書き・書き換え・要約</td><td style="text-align:left">報告書のたたき台、長い文書の要点、表への変換</td></tr><tr><td style="text-align:left">Outlook</td><td style="text-align:left">下書き・要約・スケジュール調整</td><td style="text-align:left">返信の下書き、長いスレッドの要約、会議の設定</td></tr><tr><td style="text-align:left">Teams</td><td style="text-align:left">会議中・会議後のCopilot</td><td style="text-align:left">途中参加した会議への追いつき、論点の整理</td></tr><tr><td style="text-align:left">Excel</td><td style="text-align:left">チャットで分析を依頼</td><td style="text-align:left">表・グラフ・ピボットテーブルの作成、データの分析</td></tr><tr><td style="text-align:left">PowerPoint</td><td style="text-align:left">スライドの作成・要約</td><td style="text-align:left">資料のたたき台、長い文書からのスライド化</td></tr></tbody></table>
+<p>Wordでは、空白の行で「Copilotで下書き」を開き、作りたい文書の目的・読み手・長さを書いて送るのが基本です。PowerPointとExcelでは、画面のCopilotのアイコンからチャットを開く使い方が中心です。Outlookでは、返信の下書きや、長いメールのやり取りの要約を頼めます。Teamsでは、会議中にCopilotを選ぶと、その場までの議論を要約してもらえます。会議後に内容を聞くには、文字起こしが必要です。</p>
+<h2>最初に試す5つの使い方</h2>
+<p>いきなり全部のアプリで使うのではなく、次の5つから試すのがおすすめです。</p>
+<h3>1. 会議に途中から入ったときの追いつき（Teams）</h3>
+<p>会議中にCopilotを開き、「ここまでの議論を要約して」と頼みます。決まったことと、まだ決まっていないことを分けて出してもらうと、発言のタイミングをつかみやすくなります。会議の記録は、要約をそのまま議事録にするのではなく、決定事項だけ原文で確認する使い方をしてください。</p>
+<h3>2. 長いメールスレッドの要約（Outlook）</h3>
+<p>何往復もしたメールのやり取りは、「このスレッドの結論と未決事項を箇条書きで」と頼みます。返信の下書きも、相手と伝えたい結論を添えて頼むと、文面のたたき台が作れます。送信前には、金額・日付・相手の名前を必ず自分の目で確認してください。</p>
+<h3>3. 報告書のたたき台（Word）</h3>
+<p>Wordで「Copilotで下書き」を開き、報告書の目的と読み手、入れたい項目を書きます。社内の関連文書を参照させると、自社の文脈に沿った下書きになります。ただし下書きは「たたき台」で、事実関係は自分で確認するのが前提です。</p>
+<h3>4. 資料のスライド化（PowerPoint）</h3>
+<p>長い文書を渡して「要点をスライドにして」と頼むと、構成のたたき台が作れます。スライドの枚数と読み手を先に伝えると、まとまりのある構成になりやすくなります。図表の数字は、元の文書と照合してから使ってください。</p>
+<h3>5. 表の集計とグラフ化（Excel）</h3>
+<p>ExcelでCopilotのチャットを開き、「月ごとの売上を合計した表を作って」と頼みます。集計の単位が合計なのか件数なのかを先に伝えると、意図どおりの表になりやすくなります。</p>
+<h2>失敗しやすい使い方と対策</h2>
+<p>よくある失敗は3つあります。</p>
+<p>1つ目は、<strong>無料のCopilotに有料版の働きを期待すること</strong>です。社内のメールや会議を参照する機能は、有料ライセンスの範囲です。「Copilotを使っているのに社内データが出てこない」ときは、まず自分のライセンスがどれかを確認してください。</p>
+<p>2つ目は、<strong>Copilotの出力をそのまま送る・提出すること</strong>です。金額・日付・相手の名前・決定事項は、Copilotが推測で補うことがあります。送信や提出の前には、原文や元の資料で確かめる一手間を入れてください。</p>
+<p>3つ目は、<strong>機密情報の扱いを確かめずに使うこと</strong>です。法人向けのCopilotは、組織のアクセスルールに従って社内データを参照する設計とされていますが、入れてよい情報は自分の判断が必要です。社外秘や個人情報を扱う前に、社内ルールを確認してください。</p>
+<h3>Copilotが表示されないときの確認点</h3>
+<table><thead><tr><th style="text-align:left">症状</th><th style="text-align:left">まず確認する点</th></tr></thead><tbody><tr><td style="text-align:left">アイコンが見当たらない</td><td style="text-align:left">ライセンスが付与されているか、管理者に確認する</td></tr><tr><td style="text-align:left">チャットは使えるがアプリ内機能がない</td><td style="text-align:left">無料のCopilot Chatと有料版を取り違えていないか確認する</td></tr><tr><td style="text-align:left">社内ファイルが参照されない</td><td style="text-align:left">有料ライセンスの範囲か、対象のファイルが組織の管理下にあるか確認する</td></tr><tr><td style="text-align:left">画面や名称が解説記事と違う</td><td style="text-align:left">2026年8〜9月にアプリ名とURLが統合された経緯がある。公式ヘルプの最新案内を優先する</td></tr></tbody></table>
+<p>2026年8月から9月にかけて、職場向けの「Microsoft 365 Copilotアプリ」は個人向けのCopilotアプリと統合され、アプリ名が「Microsoft Copilotアプリ」に、Web版のURLも変わりました。変わったのは名称やアイコン、URLで、有料ライセンスの機能や契約内容は変わっていません。古い解説記事と画面が違うときは、公式ヘルプの最新の案内を優先してください。</p>
+<h2>導入を検討するときの判断基準</h2>
+<p>次のうち2つ以上当てはまれば、有料ライセンスを検討する段階です。</p>
+<ul><li>[] Word・Outlook・Teamsを毎日使い、文章の下書きや要約に時間を取られている</li></ul><ul><li>[] 会議が多く、途中参加や議事録の整理に手間がかかっている</li></ul><ul><li>[] 社内の文書やメールを横断して探す作業が頻繁にある</li></ul><ul><li>[] 無料のCopilot Chatでは、社内データを参照できず物足りないと感じている</li></ul>
+<p>1つも当てはまらない場合は、追加料金なしで使えるCopilot Chatから試すのが無駄のない判断です。ChatGPTやGeminiなど、他のAIツールと比べるときは、「社内データを参照できるか」「普段のOfficeアプリの中で使えるか」の2点を軸にすると、比較がぶれにくくなります。</p>
+<h2>まとめ</h2>
+<ul><li>「Copilot」は3種類ある。仕事で社内データまで使うのは有料ライセンスのMicrosoft 365 Copilot</li></ul><ul><li>企業向けアドオンは1ユーザー月額30ドル（年払い）。元のMicrosoft 365プランの料金は別に要る</li></ul><ul><li>Wordは下書き、Outlookは返信と要約、Teamsは会議への追いつき、Excelは集計、PowerPointはスライド化が得意</li></ul><ul><li>最初は会議の要約とメールの要約から試す</li></ul><ul><li>金額・日付・決定事項は送信・提出の前に原文で確認する</li></ul><ul><li>機密情報は社内ルールを先に確認する</li></ul>
+<p>まずは追加料金なしのCopilot Chatで、メールの要約と文章の下書きを1週間試してください。社内データを参照したくなったら、有料ライセンスの検討に入るのが最も失敗しにくい進め方です。</p>
+<h2>出典</h2>
+<ul><li>Microsoft公式「Microsoft Copilot Plans and Pricing - Enterprise」（企業向けアドオン1ユーザー月額30ドル・年払い、Copilot Chatは追加料金なしを確認）: <a href="https://www.microsoft.com/en-us/copilot/pricing/enterprise">https://www.microsoft.com/en-us/copilot/pricing/enterprise</a></li></ul><ul><li>Microsoft 365 Copilotとは｜料金・無料版との違い・使い方（無料版・Copilot Chat・有料版の違い、Word・Outlook・Teamsの使い方、アプリ名の統合を確認）: <a href="https://www.r-jc.jp/news-blog/8682/microsoft-365-copilot%E3%81%A8%E3%81%AF%E6%96%99%E9%87%91%E7%84%A1%E6%96%99%E7%89%88%E3%81%A8%E3%81%AE%E9%81%95%E3%81%84%E4%BD%BF%E3%81%84%E6%96%B9/">https://www.r-jc.jp/news-blog/8682/microsoft-365-copilot%E3%81%A8%E3%81%AF%E6%96%99%E9%87%91%E7%84%A1%E6%96%99%E7%89%88%E3%81%A8%E3%81%AE%E9%81%95%E3%81%84%E4%BD%BF%E3%81%84%E6%96%B9/</a></li></ul><ul><li>Microsoft 365 Copilotとは？無料版との違いや料金、使い方（3種類のCopilotの違い、料金の目安、アプリ名の統合を確認）: <a href="https://www.ntt.com/bizon/copilot.html">https://www.ntt.com/bizon/copilot.html</a></li></ul>
+<p>※料金・仕様は変更されることがあります。導入の前にMicrosoftの公式価格ページと公式ヘルプで最新情報を確認してください。本記事に確認できなかった細かな上限や割引は断定せず、公式確認を前提としています。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="chatgpt-beginner-guide.html">ChatGPTの使い方【日本語・初心者向け】登録から最初の仕事活用まで</a></li><li><a href="chatgpt-plans-pricing.html">ChatGPTの有料プランの違いと料金</a></li><li><a href="claude-long-text-guide.html">Claudeの使い方【長文・文章作成向け】無料と有料の違いと使い分け</a></li><li><a href="gemini-google-docs-guide.html">Geminiの使い方【Googleドキュメント連携】仕事で使える時短手順</a></li><li><a href="perplexity-research-guide.html">Perplexityの使い方【調べ物・リサーチ向け】出典つきで正確に調べる方法</a></li><li><a href="notion-ai-task-management.html">Notion AIで仕事を整理・タスク管理する方法</a></li><li><a href="chatgpt-gpts-guide.html">ChatGPTのGPTs自作ガイド｜作り方と2026年12月11日の提供終了・プラグインへの移行</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

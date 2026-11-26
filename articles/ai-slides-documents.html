@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIで仕事の資料・スライドを作る方法 | AI仕事術ラボ</title>
+<meta name="description" content="AIで資料・スライドを作るなら、構成づくりとデザインは分けるのが正解。ChatGPT・Copilot・Gamma・Canva AIの使い分け、図表の作り方、提出前のチェックポイントを手順で解説します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">業務タスク別活用</span><time datetime="2026-11-25">2026-11-25</time></div>
+<h1>AIで仕事の資料・スライドを作る方法</h1>
+<p>「AIにスライドを作らせたけど、そのまま使える資料にならない」。原因はAIの選び方ではなく、作業の順番にあります。文章の構成づくりが得意なツールと、見た目のデザインが得意なツールは役割が違います。この記事では、ChatGPT・Copilot・Gamma・Canva AIを「構成→デザイン→仕上げ」の流れで使い分ける方法を解説します。手順は2026年11月25日時点で各社の公式ヘルプで確認できた内容をもとにしています。料金や利用上限は変更が速いため、使う前に必ず公式ページで確認してください。</p>
+<h2>まず結論：構成は文章AI、デザインはスライドAIに任せる</h2>
+<p>資料づくりを1つのAIに丸投げすると、見た目は整っていても「何を伝えたいのか」がぼやけやすくなります。構成だけ先に固めれば、デザインAIの出力も扱いやすくなります。</p>
+<table><thead><tr><th style="text-align:left">段階</th><th style="text-align:left">向いているツール</th><th style="text-align:left">やること</th></tr></thead><tbody><tr><td style="text-align:left">構成づくり</td><td style="text-align:left">ChatGPT / Claude</td><td style="text-align:left">聞き手・目的・枚数を決め、スライド見出しを作る</td></tr><tr><td style="text-align:left">既存文書から作成</td><td style="text-align:left">Copilot in PowerPoint</td><td style="text-align:left">Word文書をもとにPowerPointの下書きを作る</td></tr><tr><td style="text-align:left">デザイン付きの下書き</td><td style="text-align:left">Gamma</td><td style="text-align:left">構成や文章から、デザインされたスライドを生成する</td></tr><tr><td style="text-align:left">テンプレートで整える</td><td style="text-align:left">Canva AI（Magic Design）</td><td style="text-align:left">promptから複数のデザインパターンを出し、選んで整える</td></tr><tr><td style="text-align:left">仕上げ</td><td style="text-align:left">PowerPoint / Googleスライド</td><td style="text-align:left">数字・固有名詞・レイアウトを人の目で最終確認する</td></tr></tbody></table>
+<p>「何もない状態から作る」ならChatGPT＋Gamma、「報告書がすでにある」ならCopilot、「社内テンプレートに近い見た目にしたい」ならCanva AIが、まず試す価値のある組み合わせです。</p>
+<h2>構成づくり：ChatGPTに「聞き手・目的・枚数」を渡す</h2>
+<p>スライド作成で一番効くのは、最初の指示の具体さです。テーマだけ渡すとAIは一般論を返しやすくなるため、次の5点を入れてください。</p>
+<ul><li>誰に向けた資料か（例：初めて聞く取引先の担当者）</li></ul><ul><li>何をしてほしいか（例：導入を検討してもらう）</li></ul><ul><li>スライドの枚数と説明時間</li></ul><ul><li>使ってよい事実・数字（出典つきで貼る）</li></ul><ul><li>使ってはいけないこと（例：推測で数字を作らない）</li></ul>
+<h3>そのまま使える構成づくりの指示文</h3>
+<pre><code>あなたは資料作成の専門家です。
+次の条件で、プレゼン資料の構成を考えてください。
+
+
+・対象者：[誰に向けた資料か]
+・目的：[何を決めてほしいか／何を伝えるか]
+・スライド枚数：[10枚]
+・説明時間：[10分]
+・使ってよい事実：[出典つきで貼り付ける]
+・禁止事項：推測で数字や実績を作らない
+
+
+1. スライド番号
+2. スライドタイトル（1枚1メッセージ）
+3. そのスライドで伝える内容（箇条書き3つまで）
+4. 必要な図表や画像の提案</code></pre>
+<p>この段階でAIに作らせるのは、あくまで構成と見出しです。文章を長く書かせると後で削る作業が増えます。「1スライド＝1メッセージ」が、資料の分かりやすさを決めます。</p>
+<h2>ツール別の使い分けと手順</h2>
+<h3>Gamma：構成や文章からデザイン付きの下書きを作る</h3>
+<p>Gammaは、テーマや文章からデザインされたスライドを作るツールです。公式ヘルプでは、作成方法として「Generate（生成）」「Paste（貼り付け）」「Import（取り込み）」の3つが案内されています。</p>
+<ul><li><strong>Generate</strong>：テーマだけから下書きを作りたいとき</li></ul><ul><li><strong>Paste</strong>：ChatGPTで作った構成や文章を貼り付けて整えたいとき</li></ul><ul><li><strong>Import</strong>：既存のPowerPointや文書を取り込んで作り直したいとき</li></ul>
+<p>手順は、ダッシュボードで「Create New AI」を選び、上の3つのどれかを選んで内容を入れる流れです。2026年11月時点のヘルプでは、対話で作る新しい作成フローも案内されています。画面の名称や配置は変わることがあるため、最新のヘルプ画面で確認してください。生成後は、カード単位で書き換えや短縮ができます。Gammaが向いているのは「たたき台を早く形にしたい」ときで、数字や判断の根拠は生成前に自分で用意しておくことが前提です。</p>
+<h3>Copilot in PowerPoint：Word文書をスライドに変える</h3>
+<p>報告書や提案書がWordでそろっているなら、Copilot in PowerPointが有力です。公式サポートでは、新しいプレゼンテーションを作り、Copilotチャットを開いて作りたい内容を説明する流れが案内されています。Word文書をもとに作る場合、見出しスタイル（見出し1・見出し2など）が整理されているほど、スライドへの分割がうまくいきやすくなります。</p>
+<p>利点はPowerPointのまま編集できることです。テンプレートやブランドキットがある組織では、既存のデザインを活かした下書きを作りやすいとされています。ただし、利用できるかどうかは契約プランや組織の設定で変わります。Copilotが表示されない場合は、自分のプランに含まれているか、組織で有効化されているかを確認してください。</p>
+<h3>Canva AI：デザイン案を複数出して選ぶ</h3>
+<p>CanvaのAIプレゼンテーション作成（Magic Design for Presentations）は、短い説明文からスライドのデザイン案と内容のたたき台を作る機能です。公式ページでは、Magic Writeで文章を整えたり、Magic Chartsで図表にしたりできることも案内されています。</p>
+<p>Canva AIが向いているのは、「見た目の候補を早く比べたい」ときです。1つの指示で複数のデザインパターンが出るため、色やレイアウトの方向性を決める作業に向いています。無料で使える回数には上限があると公式ページで案内されているため、試す前に回数と有料プランの条件を確認してください。</p>
+<h3>ChatGPT＋PowerPoint：構成を自分で仕上げたいとき</h3>
+<p>ChatGPTの役割は、構成・見出し・話す内容の下書きづくりです。その下書きをPowerPointに貼り、レイアウトと図表を人の手で整える組み合わせが、最も確実です。AIが作った文章をそのまま貼るのではなく、出典と数字を1つずつ確認してから貼る運用にしてください。</p>
+<h2>図表作成：数字はAIに作らせず、表で渡す</h2>
+<p>スライドで一番事故が起きやすいのが図表です。AIに「グラフを作って」と頼むと、数字の読み違いや存在しない比較が混ざることがあります。安全な手順は次のとおりです。</p>
+<table><thead><tr><th style="text-align:left">図表の種類</th><th style="text-align:left">渡すもの</th><th style="text-align:left">AIに任せること</th></tr></thead><tbody><tr><td style="text-align:left">棒グラフ・折れ線グラフ</td><td style="text-align:left">確認済みの数値表</td><td style="text-align:left">グラフの種類と見出しの提案</td></tr><tr><td style="text-align:left">比較表</td><td style="text-align:left">確認済みの項目と内容</td><td style="text-align:left">項目の並び順と短い見出し</td></tr><tr><td style="text-align:left">流れ図・工程図</td><td style="text-align:left">手順の箇条書き</td><td style="text-align:left">工程の分け方とラベルの提案</td></tr><tr><td style="text-align:left">割合・構成比</td><td style="text-align:left">合計が合う数値表</td><td style="text-align:left">円グラフか棒グラフかの提案</td></tr></tbody></table>
+<p>原則は、「数字は自分で用意し、AIには見せ方だけを聞く」ことです。AIが作ったグラフは元の数値表と1つずつ突き合わせ、単位（円・千円・％）と期間（年度・月）の表記ゆれもここで直します。</p>
+<h2>仕上げのチェックポイント</h2>
+<p>提出・発表の前に、次のチェックリストで確認してください。</p>
+<ul><li>[] 各スライドの見出しだけで、話の流れが分かる</li></ul><ul><li>[] 数字と固有名詞の出典が確認できている</li></ul><ul><li>[] AIが補った数字や実績が混ざっていない</li></ul><ul><li>[] 1スライドに情報が詰め込みすぎていない</li></ul><ul><li>[] フォントと色がスライド全体で統一されている</li></ul><ul><li>[] グラフの単位と期間がすべてのスライドで同じ</li></ul><ul><li>[] 発表者ノートに、口頭で補う内容が入っている</li></ul><ul><li>[] 社外に出す場合、機密情報が含まれていない</li></ul>
+<p>社内の数字や顧客名をAIに入力する前に、社内ルールで利用してよいかを確認してください。便利さよりも、情報の扱いが優先です。</p>
+<h2>まとめ</h2>
+<p>失敗しやすいのは、テーマだけ渡してそのまま提出することと、図表の数字をAI任せにすることです。構成の段階で事実を渡し、元の数値表と突き合わせる手順を必ず入れてください。</p>
+<ul><li>資料づくりは「構成→デザイン→仕上げ」に分けると失敗しにくい</li></ul><ul><li>構成はChatGPT、既存文書からはCopilot、デザイン下書きはGamma、見た目の候補比べはCanva AI</li></ul><ul><li>数字は自分で用意し、AIには見せ方だけを聞く</li></ul><ul><li>提出前は出典・数字・機密情報の3点を必ず確認する</li></ul><ul><li>料金や利用上限は変わりやすいため、使う前に公式ページで確認する</li></ul>
+<p>まずは構成案をChatGPTで作り、GammaかCanva AIでデザインのたたき台を出すところから試してください。そこから先は、数字の確認と見出しの調整が資料の質を決めます。</p>
+<h2>出典</h2>
+<ul><li>Gamma公式ヘルプ（Generate / Paste / Import）: <a href="https://help.gamma.app/en/articles/15002203-how-do-i-create-with-agent-in-gamma">https://help.gamma.app/en/articles/15002203-how-do-i-create-with-agent-in-gamma</a></li></ul><ul><li>Microsoft公式サポート（Copilot in PowerPoint）: <a href="https://support.microsoft.com/en-au/powerpoint/copilot/create-a-new-presentation-with-copilot-in-powerpoint">https://support.microsoft.com/en-au/powerpoint/copilot/create-a-new-presentation-with-copilot-in-powerpoint</a></li></ul><ul><li>Canva公式ページ（AIプレゼンテーション作成）: <a href="https://www.canva.com/create/ai-presentations/?brid=_removed_">https://www.canva.com/create/ai-presentations/?brid=_removed_</a></li></ul>
+<p>※料金・機能・画面の名称は変更されることがあります。契約・利用前に各サービスの公式ページで最新情報を確認してください。確認できなかった細かな上限やプラン条件は断定せず、公式確認を前提としています。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="ai-email-reply-prompts.html">AIでメール返信を作るプロンプト例文集</a></li><li><a href="ai-meeting-minutes.html">AI議事録の自動作成 手順とコツ</a></li><li><a href="ai-excel-efficiency.html">ChatGPTでExcelを効率化する方法</a></li><li><a href="chatgpt-pdf-summary.html">ChatGPTでPDF・長文資料を要約・読み解く方法</a></li><li><a href="ai-english-email-translation.html">AIで英文メール・翻訳を仕事で使う方法｜DeepLとChatGPTの使い分け</a></li><li><a href="chatgpt-data-analysis.html">ChatGPTでデータ分析・グラフ作成する方法｜CSV・Excelの読み込みと誤りを防ぐ確認手順</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

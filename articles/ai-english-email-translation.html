@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIで英文メール・翻訳を仕事で使う方法｜DeepLとChatGPTの使い分け | AI仕事術ラボ</title>
+<meta name="description" content="AIで英文メールと翻訳を仕事で使う方法を解説。DeepLとChatGPTの使い分け、ビジネスメールの型、訳語の統一、誤訳を防ぐ確認手順、無料版の上限とデータの扱いまで整理します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">業務タスク別活用</span><time datetime="2026-11-26">2026-11-26</time></div>
+<h1>AIで英文メール・翻訳を仕事で使う方法｜DeepLとChatGPTの使い分け</h1>
+<p>英語のメールを書くとき、時間がかかるのは英語力そのものより「丁寧さの加減」と「言い回しの選び直し」です。AI翻訳と生成AIは、この2つを手伝ってくれます。ただし、訳す道具と、文体を整える道具は別ものです。この記事では、DeepLとChatGPTの使い分け、ビジネスメールの型、訳語の統一、誤訳を防ぐ確認手順まで解説します。料金・仕様は変更が速いため、契約の前には必ず各サービスの公式ページで確認してください。確認時点は2026年11月26日です。</p>
+<h2>まず結論：速く訳すならDeepL、整えるならChatGPT</h2>
+<p>AI翻訳の道具は、大きく2種類に分かれます。場面で使い分けるのが基本です。</p>
+<table><thead><tr><th style="text-align:left">種類</th><th style="text-align:left">代表的な道具</th><th style="text-align:left">得意なこと</th><th style="text-align:left">向く使い方</th></tr></thead><tbody><tr><td style="text-align:left">翻訳専用のツール</td><td style="text-align:left">DeepL、Google翻訳</td><td style="text-align:left">原文を入れるだけですぐ訳す、ファイルを訳す</td><td style="text-align:left">資料やメールをまず速く訳す</td></tr><tr><td style="text-align:left">生成AI</td><td style="text-align:left">ChatGPT、Gemini、Copilot</td><td style="text-align:left">読み手や文体を指定して訳す、訳した後に直す</td><td style="text-align:left">言い回しを整える、要点だけ訳す</td></tr></tbody></table>
+<p>翻訳専用のツールは、原文を入れるだけで訳文が出て、頼み方を考えなくて済みます。生成AIは、「取引先に送る丁寧な英語に」「要点を3行の日本語に」のように、訳し方を文章で指定できます。仕事の英文メールでは、DeepLで下訳してからChatGPTで整える併用が効率的です。</p>
+<h2>DeepLの基本：文章とファイルの訳し方</h2>
+<p>DeepLの翻訳ツールには、文章を訳す「テキストの翻訳」と、ファイルを訳す「ファイルの翻訳」があります。文章の推敲には、同じDeepLのDeepL Writeを使います。</p>
+<h3>文章を訳す</h3>
+<p>ブラウザでDeepL翻訳を開き、左の欄に訳したい文章を貼ります。原文の言語は「言語を自動検出」のままで判定されます。右側の言語の選択で、訳文の言語を英語（アメリカ／イギリス）などに変えると、右の欄に訳文が出ます。訳文の中で変えたい単語をクリックすると、別の訳の候補が一覧で出るので、合うものを選びます。</p>
+<h3>ファイルを訳す</h3>
+<p>PDF・Word・PowerPointのファイルを、そのままの書式で訳せます。大量のファイルを訳すときは、DeepLの方が生成AIに貼り付けて訳すより楽です。ただし無料版では、ファイル翻訳は月1件までとされています。</p>
+<h3>DeepL Writeで英文を整える</h3>
+<p>DeepL Writeは、文法、スペル、句読点の誤りを直し、別の言い回しを提案するツールです。訳すのではなく、同じ言語のまま文章を整えます。英語のメールを書くときは、DeepLで日本語を英語に訳し、その英文をDeepL Writeに貼って整えると、訳文の文法と言い回しを確かめられます。</p>
+<h2>ChatGPTで訳す：読み手と文体を指定する</h2>
+<p>生成AIで訳すときは、チャットの入力欄に訳したい文章と頼みたいことを書いて送ります。ファイルを添付して、「日本語に訳して」「要点だけ訳して」と頼むこともできます。ChatGPTには、翻訳だけを行う画面もあり、40以上の言語に対応しています。</p>
+<p>日本語のメールを英語にするときの入力例は、次のとおりです。</p>
+<blockquote><p>次の###で囲んだ日本語を、英語のビジネスメールに翻訳してください。
+読み手は初めて取引する海外の会社の担当者です。丁寧ですが堅すぎない文にしてください。
+「弊社」は our company とし、製品名と数値は原文のまま使い、訳文だけを出してください。
+###
+（ここに日本語の原文を貼る）
+###</p></blockquote>
+<p>原文を記号で区切るのがポイントです。区切らないと、原文の中の「ご確認ください」のような文を、生成AIが自分への指示と取り違えることがあります。</p>
+<p>英語の資料の要点を日本語で知りたいときは、次のように頼みます。</p>
+<blockquote><p>添付した英語の資料を読み、日本語で要点を5つの箇条書きにまとめてください。
+数値と製品名は原文のまま書き、どのページに書いてあったかを添えてください。</p></blockquote>
+<h2>英文メールの型：5つの場面と例文の型</h2>
+<p>英文メールは、場面ごとの型を覚えると、AIへの指示も短くなります。代表的な5つの場面の型は次のとおりです。</p>
+<table><thead><tr><th style="text-align:left">場面</th><th style="text-align:left">書き出しの型</th><th style="text-align:left">締めの型</th></tr></thead><tbody><tr><td style="text-align:left">初めて連絡する</td><td style="text-align:left">I am writing to introduce our company.</td><td style="text-align:left">I look forward to hearing from you.</td></tr><tr><td style="text-align:left">依頼する</td><td style="text-align:left">Could you please...?</td><td style="text-align:left">Thank you for your help.</td></tr><tr><td style="text-align:left">日程を調整する</td><td style="text-align:left">Would any of the following times work for you?</td><td style="text-align:left">Please let me know what works best for you.</td></tr><tr><td style="text-align:left">謝る・遅れを伝える</td><td style="text-align:left">I apologize for the delay.</td><td style="text-align:left">Thank you for your understanding.</td></tr><tr><td style="text-align:left">確認・フォローする</td><td style="text-align:left">I am writing to follow up on...</td><td style="text-align:left">Please let me know if you have any questions.</td></tr></tbody></table>
+<p>AIに訳させるときは、この型に合う文体を指定します。「初めて取引する相手に、丁寧だが堅すぎない文で」と読み手と文体を伝えると、訳文の雰囲気が安定します。</p>
+<h2>訳語の統一：用語集でブレをなくす</h2>
+<p>仕事の翻訳で困るのは、同じ言葉が毎回違う訳になることです。DeepLには用語集の機能があり、社名や製品名、業界用語の訳を固定できます。無料版では、用語集は1個までとされています。次のような言葉を、最初に用語集に入れておくのがおすすめです。</p>
+<table><thead><tr><th style="text-align:left">統一するもの</th><th style="text-align:left">例</th></tr></thead><tbody><tr><td style="text-align:left">社名・製品名</td><td style="text-align:left">会社名、製品名、サービス名</td></tr><tr><td style="text-align:left">役職・部署名</td><td style="text-align:left">営業部、開発チーム、マネージャー</td></tr><tr><td style="text-align:left">業界用語</td><td style="text-align:left">契約、納期、仕様、検収</td></tr><tr><td style="text-align:left">決まり文句</td><td style="text-align:left">「弊社」は our company、「ご確認ください」は Please confirm</td></tr></tbody></table>
+<p>ChatGPTで訳すときは、用語集の代わりに、指示文の中に「次の言葉はこう訳して」と一覧で書きます。長い資料を訳すときは、訳語の一覧を先に決めておくと、後半でブレにくくなります。</p>
+<h2>誤訳を防ぐ確認手順</h2>
+<p>訳文が出てきたら、送信する前に次の4点を確認してください。</p>
+<ol><li><strong>数字と日付</strong>：金額、数量、期限が原文と合っているか。桁や単位の間違いがないか</li></ol><ol><li><strong>否定と条件</strong>：「できない」「～の場合に限る」といった否定や条件が、訳文で逆になっていないか</li></ol><ol><li><strong>相手の名前と社名</strong>：スペルが原文どおりか。敬称や肩書きが正しいか</li></ol><ol><li><strong>逆翻訳で確かめる</strong>：訳文をもう一度日本語に戻し、元の意味とずれていないか</li></ol>
+<p>逆翻訳は、DeepLやChatGPTで訳文を日本語に戻すだけの簡単な確認方法です。元の日本語と意味が大きく違う場合は、訳文のどこかがずれている可能性があります。重要なメールでは、逆翻訳の確認を入れてから送信してください。</p>
+<h2>無料版の上限とデータの扱い</h2>
+<p>DeepLの無料版と有料版の違いは、料金だけでなく、使える量とデータの扱いです。2026年11月26日に、DeepL公式料金ページの内容を引用した複数の2026年の解説記事で照合したところ、無料版は月50,000字まで、ファイル翻訳は月1件まで、有料のIndividualプランは年払いで月1,150円ほど、月300,000字までという点が一致しました。</p>
+<p>料金以上に重要なのが、入力したテキストがどう扱われるかです。DeepLの無料版では、入力したテキストやファイルが、翻訳の学習・改善のために一定期間保存されるとされています。有料プラン（Pro）では、顧客のデータはAIモデルの学習に使われないと公式に明記されています。社外秘や個人情報を含む文書は、有料プランで訳すか、社内ルールで使ってよい道具を先に確認してください。ChatGPTや他の生成AIでも、社外秘や個人情報の入力は、社内ルールで事前に確認するのが基本です。</p>
+<h2>失敗しやすい使い方と対策</h2>
+<p>よくある失敗は3つあります。</p>
+<p>1つ目は、<strong>訳文をそのまま送ること</strong>です。数字や否定、条件の誤訳は、AIの訳文でも起きます。送信前には、数字・日付・否定・相手の名前だけでも自分の目で確認してください。</p>
+<p>2つ目は、<strong>文体を指定しないこと</strong>です。読み手や文体を指定しないと、堅すぎたり、逆にくだけすぎたりする訳文になります。初めての相手か、長年の取引先かで、丁寧さの加減は変わります。</p>
+<p>3つ目は、<strong>長い資料を一度に訳そうとすること</strong>です。章ごとに分けて訳し、訳語の一覧を先に決めておくと、後半のブレが減ります。</p>
+<h2>まとめ</h2>
+<ul><li>速く訳すならDeepL、文体を整えるならChatGPT。併用が効率的</li></ul><ul><li>DeepLで下訳し、DeepL Writeで英文を整える流れが基本</li></ul><ul><li>ChatGPTで訳すときは、読み手・文体・訳語・出力の形を指定し、原文を記号で区切る</li></ul><ul><li>英文メールは場面ごとの型を覚えると、指示が短くなる</li></ul><ul><li>社名・製品名・業界用語は用語集で統一する</li></ul><ul><li>数字・否定・相手の名前は送信前に確認し、重要なメールでは逆翻訳で確かめる</li></ul><ul><li>社外秘や個人情報は、無料版のデータの扱いと社内ルールを先に確認する</li></ul>
+<p>今週送る英文メール1通で、DeepLの下訳とChatGPTの整えを試してください。うまくいった指示文はテンプレートとして残すと、次回から時短になります。</p>
+<h2>出典</h2>
+<ul><li>DeepL翻訳の使い方｜ChatGPT・Geminiなど5つのAI翻訳の比較と選び方（DeepLの使い方、DeepL Write、無料版の上限、用語集、ChatGPTでの訳し方を確認）: <a href="https://no-lang.com/learn/ai-translation-guide">https://no-lang.com/learn/ai-translation-guide</a></li></ul><ul><li>DeepL 使い方・料金・翻訳精度｜ChatGPTとの違いを徹底比較（無料版の月50,000字・ファイル月1件、Individualプランの料金、データの扱いの違いを確認）: <a href="https://aitool-guide.net/deepl-vs-chatgpt-guide/">https://aitool-guide.net/deepl-vs-chatgpt-guide/</a></li></ul>
+<p>※料金・仕様は変更されることがあります。契約の前にDeepLと各サービスの公式ページで最新情報を確認してください。本記事に確認できなかった細かな上限や料金は断定せず、公式確認を前提としています。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="ai-email-reply-prompts.html">AIでメール返信を作るプロンプト例文集</a></li><li><a href="ai-meeting-minutes.html">AI議事録の自動作成 手順とコツ</a></li><li><a href="ai-excel-efficiency.html">ChatGPTでExcelを効率化する方法</a></li><li><a href="ai-slides-documents.html">AIで仕事の資料・スライドを作る方法</a></li><li><a href="chatgpt-pdf-summary.html">ChatGPTでPDF・長文資料を要約・読み解く方法</a></li><li><a href="chatgpt-data-analysis.html">ChatGPTでデータ分析・グラフ作成する方法｜CSV・Excelの読み込みと誤りを防ぐ確認手順</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

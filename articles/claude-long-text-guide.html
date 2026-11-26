@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudeの使い方【長文・文章作成向け】無料と有料の違いと使い分け | AI仕事術ラボ</title>
+<meta name="description" content="Claudeで長文・文章作成を効率化する方法を解説。無料とProの違い、Projectsの使い方、文章が崩れにくくなる依頼のコツとプロンプト例を紹介します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">ツール別ガイド</span></div>
+<h1>Claudeの使い方【長文・文章作成向け】無料と有料の違いと使い分け</h1>
+<p>長文を書く仕事には、文章の流れを保ちながら直してくれるAIが向いています。ClaudeはAnthropicが提供するAIアシスタントで、とくに長めの文章の作成・推敲・要約との相性が良いとされています。本記事では、Claudeを長文・文章作成に使う基本手順、無料と有料の違い、文章が崩れにくくなる依頼のコツを整理します。</p>
+<h2>Claudeとは何か</h2>
+<p>Claudeはチャット形式で質問や依頼ができる生成AIです。文章作成、要約、翻訳、アイデア出し、資料の読み込みなどに使えます。公式サイトとヘルプセンターには日本語版があり、Web・iOS・Android・デスクトップで使えます。</p>
+<p>ChatGPTとの違いを一言で表すなら、Claudeは「長い文章を丁寧に扱う」用途で選ばれやすい存在です。短い質問や調べ物中心なら他のツールでも十分な場合があります。長文の構成を整えたり、トーンをそろえたりする作業では、Claudeの特性が生きやすくなります。</p>
+<h2>料金プランと無料・有料の違い</h2>
+<p>料金は変わることがあるため、契約前に公式の料金ページで確認してください。2026年10月時点の情報として、個人向けの主なプランは次のとおりです。</p>
+<table><thead><tr><th style="text-align:left">プラン</th><th style="text-align:left">月額の目安</th><th style="text-align:left">主な特徴</th></tr></thead><tbody><tr><td style="text-align:left">Free</td><td style="text-align:left">0ドル</td><td style="text-align:left">日常的な質問の範囲で使える</td></tr><tr><td style="text-align:left">Pro</td><td style="text-align:left">月20ドル（年払いは200ドル一括で月17ドル相当）</td><td style="text-align:left">Freeの5倍以上の使用量の目安</td></tr><tr><td style="text-align:left">Max 5x</td><td style="text-align:left">月100ドル</td><td style="text-align:left">Proの5倍の使用量の目安</td></tr><tr><td style="text-align:left">Max 20x</td><td style="text-align:left">月200ドル</td><td style="text-align:left">Proの20倍の使用量の目安</td></tr></tbody></table>
+<p>日本の利用者には、2026年4月1日から表示価格に10%の消費税が加算されます。請求通貨は米ドルのままです。</p>
+<p>無料版と有料版の差は、機能よりも「使えるモデル」と「使える量」で出やすい点に注意してください。無料版でもWebでのチャット、Web検索、ファイル作成、Artifactsなどは使えます。一方、OpusやClaude Code、リサーチ機能は有料プランから使える、とされています。プロジェクトは無料版でも最大5件まで作れます。使用量は5時間ごとにリセットされるセッション上限などで管理され、固定のメッセージ数ではない、とされています。</p>
+<h3>まず無料で試す判断基準</h3>
+<p>まず無料版で十分なことが多いのは、1日の使用量が少なく、短い文章の下書きや要約が中心の場合です。逆に、長文を毎日扱い、無料版の上限に頻繁に当たる場合や、上位モデルでなければ判断が難しい長い資料を読ませたい場合は、有料プランの検討価値があります。いきなり年払いにするのではなく、まず月払いで1か月だけ試すのが安全です。</p>
+<h2>長文で使う前の準備：Projectsを作る</h2>
+<p>長文の文章作成で最初に用意したいのが、Projects（プロジェクト）機能です。プロジェクトは、関連するチャットやファイルをひとまとめにする場所で、無料版でも最大5件まで作れます。</p>
+<ol><li>Claudeを開き、左側のメニューから「プロジェクト」を選ぶ</li></ol><ol><li>新しいプロジェクトを作成し、名前を付ける（例：「月次レポート」）</li></ol><ol><li>その仕事で毎回守ってほしいルールを、プロジェクトの指示として書く</li></ol><ol><li>よく使う資料（過去の記事、文体ルール、用語集など）をアップロードする</li></ol>
+<p>たとえば、次のようなルールを入れておくと文章のブレが減ります。</p>
+<ul><li>対象読者：社外の一般読者。専門用語には初出時に簡単な説明を付ける</li></ul><ul><li>文体：です・ます調。1文は60字以内を目安にする</li></ul><ul><li>禁止事項：断定できない内容を断定しない。数字は出典を確認してから書く</li></ul>
+<p>ただし、アップロードする資料には機密情報や個人情報を入れないでください。仕事で使う場合は、社内のAI利用ルールも先に確認しておくことが大切です。</p>
+<h2>長文を崩さない依頼のコツ</h2>
+<p>長い文章を一度に「全部書いて」と頼むと、途中で構成が崩れたり、同じ内容が繰り返されたりしやすくなります。長文は分割して依頼するのが基本です。</p>
+<h3>手順1：まず構成だけ作らせる</h3>
+<blockquote><p>「次のテーマで、読者が仕事に使える記事の見出し構成を作ってください。H2を5つ、各H2の下にH3を2つずつ付けてください。結論を先に書く構成にしてください。」</p></blockquote>
+<p>構成ができたら、自分で順番や不足している見出しを直します。この段階で直す方が、本文を書き終えてから直すより何倍も楽です。</p>
+<h3>手順2：1つの見出しずつ書かせる</h3>
+<blockquote><p>「H2『○○』の本文を800字程度で書いてください。結論を最初に1文で書き、その後に具体例を2つ入れてください。専門用語は初出時に説明してください。」</p></blockquote>
+<p>1つの見出しずつ進めると、途中で方向がずれたときにすぐ修正できます。</p>
+<h3>手順3：つなぎとトーンを整える</h3>
+<blockquote><p>「以下の文章全体を読んで、見出し間のつなぎが不自然な箇所を直してください。です・ます調にそろえ、同じ表現の繰り返しを減らしてください。内容を削除したり、事実を付け加えたりしないでください。」</p></blockquote>
+<p>「内容を削除しないで」「事実を付け加えないで」と明記すると、AIが勝手に内容を変えるリスクを減らせます。</p>
+<h2>そのまま使えるプロンプト例</h2>
+<h3>長文の下書きを作る</h3>
+<pre><code>あなたはビジネス記事の編集者です。次の条件で記事の下書きを作ってください。
+【テーマ】【対象読者】
+【目的】読者が読んだ後、○○できるようになること
+【文字数】全体で3,000字程度
+【構成】H2を5つ、各H2にH3を2つずつ
+【文体】です・ます調、1文は60字以内を目安
+【禁止事項】確認できない数字や実績を書かないこと</code></pre>
+<h3>書いた文章を推敲する</h3>
+<pre><code>以下の文章を推敲してください。
+・誤字脱字と文法の誤りを直す
+・重複している表現を減らす
+・トーンをです・ます調にそろえる
+・内容の意味を変えない
+・直した箇所と理由を、最後に箇条書きで3つまで挙げる</code></pre>
+<h3>長い資料を要約する</h3>
+<pre><code>以下の資料を読んで、要約を作ってください。
+・全体を300字でまとめる
+・重要なポイントを3つ箇条書きにする
+・資料に書かれていない内容を付け加えない
+・判断に迷う箇所があれば「資料からは判断できない」と明記する</code></pre>
+<p>要約を仕事で使うときは、元の資料と照らし合わせて数字や固有名詞を確認してください。AIの要約は便利ですが、原文の確認を省略すると誤解が残ります。</p>
+<h2>失敗しやすい点と対処法</h2>
+<p><strong>文章が途中で途切れる</strong>：長い文章を一度に書かせると止まることがあります。見出しごとに分けて依頼するのが安定します。</p>
+<p><strong>同じ言い回しが繰り返される</strong>：推敲の指示で「同じ表現の繰り返しを減らしてください」と明記しましょう。</p>
+<p><strong>事実と異なる内容が混ざる</strong>：数字・日付・料金・仕様は必ず公式情報で確認してください。確認できない内容は断定せず、「公式サイトで確認してください」と明記する方が安全です。</p>
+<p><strong>個人情報や機密情報を入れてしまう</strong>：原稿の素材として社内の機密資料や顧客の個人情報をそのまま貼るのは避けてください。学習への利用は設定で外す方式（オプトアウト）とされていますが、プランを上げても既定値は変わらない、とされています。</p>
+<h2>チェックリスト：公開前に確認すること</h2>
+<ul><li><input type="checkbox" disabled>構成は読者の目的に合っているか</li></ul><ul><li><input type="checkbox" disabled>数字・料金・日付は公式情報で確認したか</li></ul><ul><li><input type="checkbox" disabled>断定できない内容を断定していないか</li></ul><ul><li><input type="checkbox" disabled>文体とトーンはそろっているか</li></ul><ul><li><input type="checkbox" disabled>個人情報や機密情報が入っていないか</li></ul>
+<h2>まとめ</h2>
+<p>Claudeを長文に使うコツは3つです。まず無料版で自分の作業量を確かめ、上限に当たるようなら有料プランを検討する。次に、Projectsにルールと資料をまとめて、毎回の指示を短くする。最後に、構成→見出しごと→全体の推敲、という順番で進める。この3つを守れば、長文の仕事はかなり楽になります。</p>
+<h2>出典</h2>
+<ul><li>Anthropic Claude 公式料金ページ（claude.com/pricing）— 2026年11月時点のプラン・料金確認用</li></ul><ul><li>Anthropic Claude ヘルプセンター — プラン比較・使用量・Projects・学習への利用に関する説明</li></ul><ul><li>Claudeの料金プランと無料版の違い（2026年10月時点の公式情報をまとめた解説記事）: <a href="https://www.issoh.co.jp/column/details/2701/">https://www.issoh.co.jp/column/details/2701/</a></li></ul>
+<p>※料金・機能・使用量の上限は変更されることがあります。契約前に必ず公式ページでご確認ください。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="chatgpt-beginner-guide.html">ChatGPTの使い方【日本語・初心者向け】登録から最初の仕事活用まで</a></li><li><a href="chatgpt-plans-pricing.html">ChatGPTの有料プランの違いと料金</a></li><li><a href="gemini-google-docs-guide.html">Geminiの使い方【Googleドキュメント連携】仕事で使える時短手順</a></li><li><a href="perplexity-research-guide.html">Perplexityの使い方【調べ物・リサーチ向け】出典つきで正確に調べる方法</a></li><li><a href="notion-ai-task-management.html">Notion AIで仕事を整理・タスク管理する方法</a></li><li><a href="microsoft-365-copilot-guide.html">Microsoft 365 Copilotの仕事活用｜Word・Outlook・Teamsでの使い方と料金</a></li><li><a href="chatgpt-gpts-guide.html">ChatGPTのGPTs自作ガイド｜作り方と2026年12月11日の提供終了・プラグインへの移行</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

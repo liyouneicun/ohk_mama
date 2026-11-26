@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPTでデータ分析・グラフ作成する方法｜CSV・Excelの読み込みと誤りを防ぐ確認手順 | AI仕事術ラボ</title>
+<meta name="description" content="ChatGPTでデータ分析とグラフ作成をする方法を解説。CSV・Excelの読み込み手順、集計と可視化の頼み方、Pythonで計算させるコツ、誤りを防ぐ確認方法、無料版と有料版の違いまで整理します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">業務タスク別活用</span><time datetime="2026-11-26">2026-11-26</time></div>
+<h1>ChatGPTでデータ分析・グラフ作成する方法｜CSV・Excelの読み込みと誤りを防ぐ確認手順</h1>
+<p>売上表やアンケート結果の集計は、関数やピボットテーブルを組む前に時間がかかります。ChatGPTは、CSVやExcelのファイルを読み込ませると、集計して表やグラフにしてくれます。ただし、頼み方を間違えると、数字の読み違いや、意図と違うグラフが出てきます。この記事では、ファイルを読み込ませる手順、集計と可視化の頼み方、誤りを防ぐ確認方法まで解説します。料金・仕様は変更が速いため、使う前に必ずOpenAIの公式ヘルプで確認してください。確認時点は2026年11月26日です。</p>
+<h2>まず結論：計算はChatGPTの「勘」ではなくPythonにさせる</h2>
+<p>ChatGPTのデータ分析は、ファイルを読み込んで、集計やグラフ作成を手伝う機能です。公式ヘルプによると、アップロードしたファイルを分析し、データに関する質問に答え、表やグラフを作成できます。対応する形式は、.xls、.xlsx、.csvなどのスプレッドシート、PDF、.json、.xml、.yaml、.txt、.mdなどのテキストやデータファイルです。使える形式は、プランやモデル、ワークスペースの設定によって変わります。</p>
+<p>大事なのは、ChatGPTが一部の分析でPythonのコードを書いて実行していることです。つまり、集計の数字は文章の推測ではなく、コードの計算結果です。だからこそ、頼む側は「何をどう計算してほしいか」をはっきり伝え、計算の前提と結果を確かめるのが基本になります。</p>
+<h2>ファイルを読み込ませる前の準備</h2>
+<p>分析の精度は、ファイルの形でほぼ決まります。公式ヘルプが推奨するスプレッドシートの形は、次のとおりです。</p>
+<table><thead><tr><th style="text-align:left">準備すること</th><th style="text-align:left">具体例</th></tr></thead><tbody><tr><td style="text-align:left">1行目に分かりやすい列見出し</td><td style="text-align:left">日付、店舗名、商品名、売上金額</td></tr><tr><td style="text-align:left">1レコードにつき1行</td><td style="text-align:left">1件の注文を1行にまとめる</td></tr><tr><td style="text-align:left">平易な言葉の列名</td><td style="text-align:left">「売上（円）」のように意味が分かる名前</td></tr><tr><td style="text-align:left">1つのシートに1つの表だけ</td><td style="text-align:left">関係のない表を同じシートに入れない</td></tr><tr><td style="text-align:left">空の行や列でデータを分断しない</td><td style="text-align:left">途中に空白行を入れない</td></tr><tr><td style="text-align:left">値が必要な画像は使わない</td><td style="text-align:left">画像の中の数字は正確に読み取れない場合がある</td></tr></tbody></table>
+<p>ファイルが大きい、シートが多い、数式が複雑といった場合は、ファイル全体を分析できないことがあります。公式ヘルプでは、その場合は特定のシートや行・列を指定するか、ファイルを分割するよう案内されています。分析の前に、行数と列数、欠けている値の数をまず確認してもらうのがおすすめです。</p>
+<h2>手順1：ファイルを読み込ませて診断する</h2>
+<p>ChatGPTのチャット画面で、ファイルを添付して送ります。Google DriveやOneDrive、SharePointなどの接続先から添付できる場合もあります。最初から「集計して」と頼むのではなく、まず診断を頼みます。</p>
+<blockquote><p>このCSVを読み込んでください。行数と列数、列ごとの欠損値の数、重複行の数、最初の5行を表示してください。まだ何も変更しないでください。</p></blockquote>
+<p>この診断で、読み込みのズレが分かります。たとえば日付の列が文字列として読まれていたり、金額の列に「円」やカンマが混ざっていたりすると、この段階で気づけます。診断の結果を見てから、次の集計に進みます。</p>
+<h2>手順2：集計を頼むときの伝え方</h2>
+<p>集計を頼むときは、使う列、計算、グループ化、出力の形を指定します。公式ヘルプも、列、計算、グループ化、グラフの種類を指定するよう案内しています。あいまいな頼み方をすると、意図と違う方法やグラフが選ばれることがあります。</p>
+<blockquote><p>添付した売上データを使い、店舗ごとの月別売上合計を集計してください。金額の列はカンマと「円」を除いて数値にし、日付の列は年月でグループ化してください。結果は表で出し、合計が元のデータの合計と一致するかも確認してください。</p></blockquote>
+<p>集計のポイントは3つです。1つ目は、計算の対象と条件を具体的に書くこと。2つ目は、出力の形（表かグラフか）を指定すること。3つ目は、合計の一致確認を一緒に頼むことです。合計の確認を頼むと、計算の抜け漏れに気づきやすくなります。## 手順3：グラフ作成の頼み方</p>
+<p>ChatGPTは、アップロードしたデータからグラフを作成できます。静的なグラフを画像として作るほか、一部のグラフはインタラクティブなグラフとして表示できます。インタラクティブなグラフに対応しているのは、棒グラフ、折れ線グラフ、円グラフ、散布図です。その他のグラフの種類は、静的な画像として返される場合があります。</p>
+<p>グラフを頼むときは、次の4点を指定します。</p>
+<table><thead><tr><th style="text-align:left">指定するもの</th><th style="text-align:left">例</th></tr></thead><tbody><tr><td style="text-align:left">グラフの種類</td><td style="text-align:left">月別売上は折れ線、店舗別は棒グラフ</td></tr><tr><td style="text-align:left">横軸と縦軸</td><td style="text-align:left">横軸は月、縦軸は売上金額（円）</td></tr><tr><td style="text-align:left">単位と表示</td><td style="text-align:left">縦軸を円表示にし、桁区切りを入れる</td></tr><tr><td style="text-align:left">タイトルと注釈</td><td style="text-align:left">「2026年 月別売上推移」と付ける</td></tr></tbody></table>
+<p>グラフの見た目を指定しないと、軸の単位が分かりにくかったり、凡例が小さかったりします。資料に使うグラフは、軸ラベル、単位、タイトルを入れてからダウンロードするのが基本です。グラフの画像は、ChatGPTの画面から保存できます。</p>
+<h2>誤りを防ぐ確認方法</h2>
+<p>データ分析で一番怖いのは、間違った数字に気づかず資料に使ってしまうことです。公式ヘルプも、ChatGPTが分析にPythonを使う場合は、結果を信頼する前に、生成されたコード、出力、前提を確認するよう案内しています。次の5点を確認してください。</p>
+<ol><li><strong>生成されたコードと前提を見る</strong>：どの列を使い、どんな計算をしたかを確認する。方法が分からなければ「使った計算方法を表示して」と頼む</li></ol><ol><li><strong>合計を突き合わせる</strong>：集計後の合計が、元のファイルの合計と一致するか確認する</li></ol><ol><li><strong>サンプルで検算する</strong>：1〜2行を手計算やExcelで確かめ、計算の方向が合っているか見る</li></ol><ol><li><strong>外れ値を確認する</strong>：極端に大きい・小さい値が、入力ミスや単位の違いでないか見る</li></ol><ol><li><strong>画像の表やスキャンしたファイルは使わない</strong>：正確な値が重要な場合は、スプレッドシートやテキスト形式のファイルを上げる</li></ol>
+<p>特に注意したいのは、ChatGPTが初回の試行で意図と違う分析方法やグラフの種類を選ぶ場合があることです。公式ヘルプにもその注意があります。結果が想定と違うときは、「この方法ではなく、こちらの方法で計算し直して」と具体的に伝え直してください。</p>
+<h2>無料版と有料版の違いとデータの扱い</h2>
+<p>ファイルのアップロードや画像作成などの高度な機能には、無料版より有料版の方が緩い制限が適用される場合があります。会話ごとのファイル数の上限は、アップロードの種類、モデル、プラン、ワークスペースの設定、残りの容量によって変わります。正確な上限は、契約前にOpenAIの公式ヘルプと料金ページで確認してください。</p>
+<p>データの扱いも、社内利用では先に確認が必要です。売上データや顧客情報を含むファイルをChatGPTに上げる前に、社内ルールで使ってよい道具と、上げてよいデータの範囲を確認してください。個人情報や社外秘を含むファイルは、社内の管理者に相談してから使うのが基本です。分析に使うPythonの環境は、外部のWebリクエストやAPI呼び出しができないため、外部データが必要な場合は、分析の前にデータをアップロードしておく必要があります。</p>
+<h2>失敗しやすい使い方と対策</h2>
+<p>よくある失敗は3つあります。</p>
+<p>1つ目は、<strong>整えていないファイルをそのまま上げること</strong>です。列見出しが2行に分かれていたり、同じシートに複数の表があったりすると、読み込みがずれます。上げる前に、1行目に見出し、1行に1レコードの形に整えてください。</p>
+<p>2つ目は、<strong>結果をそのまま信じること</strong>です。合計の突き合わせとサンプルの検算をしないと、計算の間違いに気づけません。資料に使う数字は、必ず自分の目で確かめてください。</p>
+<p>3つ目は、<strong>「いい感じに」で頼むこと</strong>です。集計の条件やグラフの種類を指定しないと、意図と違う結果が出ます。使う列、計算、グループ化、出力の形を文章で伝えるのが、時短への近道です。</p>
+<h2>まとめ</h2>
+<ul><li>ChatGPTのデータ分析は、CSV・Excel・PDFなどのファイルを読み込み、表やグラフを作れる</li></ul><ul><li>上げる前に、1行目に見出し、1行に1レコード、1シートに1表の形に整える</li></ul><ul><li>最初に診断を頼み、行数・欠損値・重複を確認してから集計に進む</li></ul><ul><li>集計は使う列・計算・グループ化・出力の形を指定し、合計の一致確認も頼む</li></ul><ul><li>グラフは種類・軸・単位・タイトルを指定する。棒・折れ線・円・散布図はインタラクティブ表示もできる</li></ul><ul><li>結果を信じる前に、生成されたコードと前提、合計の突き合わせ、サンプル検算で確認する</li></ul><ul><li>社外秘や個人情報を含むファイルは、社内ルールを先に確認する</li></ul>
+<p>今週の集計で、まず1つのCSVを診断から試してください。うまくいった指示文はテンプレートとして残すと、次回から時短になります。</p>
+<h2>出典</h2>
+<ul><li>ChatGPTによるデータ分析｜OpenAIヘルプセンター（対応ファイル形式、スプレッドシートの準備、分析の内容、グラフの種類、確認方法、ファイルの上限を確認）: <a href="https://help.openai.com/ja-jp/articles/8437071-data-analysis-with-chatgpt">https://help.openai.com/ja-jp/articles/8437071-data-analysis-with-chatgpt</a></li></ul>
+<p>※料金・仕様は変更されることがあります。使う前にOpenAIの公式ヘルプと料金ページで最新情報を確認してください。本記事に確認できなかった細かな上限や料金は断定せず、公式確認を前提としています。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="ai-email-reply-prompts.html">AIでメール返信を作るプロンプト例文集</a></li><li><a href="ai-meeting-minutes.html">AI議事録の自動作成 手順とコツ</a></li><li><a href="ai-excel-efficiency.html">ChatGPTでExcelを効率化する方法</a></li><li><a href="ai-slides-documents.html">AIで仕事の資料・スライドを作る方法</a></li><li><a href="chatgpt-pdf-summary.html">ChatGPTでPDF・長文資料を要約・読み解く方法</a></li><li><a href="ai-english-email-translation.html">AIで英文メール・翻訳を仕事で使う方法｜DeepLとChatGPTの使い分け</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>

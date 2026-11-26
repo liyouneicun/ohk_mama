@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPTでExcelを効率化する方法 | AI仕事術ラボ</title>
+<meta name="description" content="ChatGPTとExcel CopilotでExcel作業を効率化する方法。関数作成、データ整理、表・グラフの作り方、#N/Aや#VALUE!などよくあるエラーの対処まで、公式ヘルプで裏取りできる手順で解説します。">
+<style>
+:root{--fg:#1f2430;--muted:#5b6472;--accent:#0b5cad;--accent2:#eef4fb;--line:#d9dee7;--code:#f4f5f7}
+*{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:#fff;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;line-height:1.85;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.site-header{border-bottom:1px solid var(--line);background:#fff}
+.site-header .inner{max-width:880px;margin:0 auto;padding:18px 16px 10px}
+.site-name{font-size:26px;font-weight:700;color:var(--fg)}
+.site-tagline{color:var(--muted);font-size:13px;margin-top:2px}
+.site-nav{max-width:880px;margin:0 auto;padding:0 16px 12px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+main{max-width:880px;margin:0 auto;padding:24px 16px 40px}
+.site-footer{border-top:1px solid var(--line);background:#fafbfc}
+.site-footer .inner{max-width:880px;margin:0 auto;padding:18px 16px 26px;color:var(--muted);font-size:13px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+h1{font-size:27px;line-height:1.45;margin:0 0 14px}
+h2{font-size:21px;line-height:1.5;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+h3{font-size:18px;margin:26px 0 8px}
+p{margin:10px 0}
+ul,ol{margin:10px 0 10px 1.4em;padding:0}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--accent2)}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#22262e;color:#e8ecf1;padding:14px 16px;border-radius:8px;overflow-x:auto;line-height:1.6}
+pre code{background:transparent;padding:0;color:inherit}
+blockquote{margin:14px 0;padding:8px 16px;border-left:4px solid var(--line);background:#fafbfc;color:#333}
+hr{border:none;border-top:1px solid var(--line);margin:26px 0}
+img{max-width:100%}
+.meta{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.meta .cat{background:var(--accent2);border-radius:20px;padding:2px 10px;margin-right:8px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:17px}
+.card p{margin:4px 0;color:#333;font-size:14.5px}
+.card .meta{margin:0 0 4px}
+.cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.cat-nav a{border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:14px;background:#fff}
+.hero{background:var(--accent2);border-radius:12px;padding:20px 22px;margin-bottom:8px}
+.hero h1{margin-bottom:6px}
+.hero p{margin:4px 0;color:#333}
+.related{border-top:1px solid var(--line);margin-top:36px;padding-top:8px}
+input[type=checkbox]{margin-right:6px}
+.note{background:#fffbe9;border:1px solid #eadf9e;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:640px){h1{font-size:23px}.site-name{font-size:22px}body{font-size:15.5px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="inner">
+<a class="site-name" href="../index.html">AI仕事術ラボ</a>
+<div class="site-tagline">生成AI・SaaSの「使い方・選び方・トラブル解決」を、仕事の業務タスク別に解説する実務ブログ</div>
+</div>
+<nav class="site-nav">
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+</header>
+<main>
+<div class="meta"><span class="cat">業務タスク別活用</span><time datetime="2026-11-25">2026-11-25</time></div>
+<h1>ChatGPTでExcelを効率化する方法</h1>
+<p>Excelの作業で時間がかかるのは、入力そのものより「関数の組み立て」と「データの整え直し」です。ChatGPTやExcelのCopilotは、この2つを言葉で依頼できるのが強みです。ただし出力された数式は必ず自分のファイルで確かめてください。この記事では、公式ヘルプで確認できる範囲の手順だけを整理します。仕様と料金は変更が速いため、契約や導入の前には必ず公式ページで確認してください。確認時点は2026年11月25日です。</p>
+<h2>まず結論：作業別に「頼む相手」を変える</h2>
+<p>ExcelのAI活用は、1つの方法に寄せると失敗しやすくなります。作業の種類で使い分けてください。</p>
+<table><thead><tr><th style="text-align:left">やりたい作業</th><th style="text-align:left">向いている方法</th><th style="text-align:left">理由</th></tr></thead><tbody><tr><td style="text-align:left">関数の作り方を知りたい</td><td style="text-align:left">ChatGPT（Web版）</td><td style="text-align:left">数式と意味の説明をもらうのに向く</td></tr><tr><td style="text-align:left">表やグラフをExcelの中で作りたい</td><td style="text-align:left">ExcelのCopilot</td><td style="text-align:left">ブックを直接編集し、表・グラフ・ピボットテーブルを作る設計</td></tr><tr><td style="text-align:left">大量の行を同じルールで処理したい</td><td style="text-align:left">ChatGPTのデータ分析機能（ファイル添付）</td><td style="text-align:left">ファイルを渡して集計や整形をまとめて依頼しやすい</td></tr><tr><td style="text-align:left">繰り返しの定型作業をなくしたい</td><td style="text-align:left">ChatGPTに作らせたVBA</td><td style="text-align:left">同じ手順をコード化できる</td></tr></tbody></table>
+<p>「関数が分からない」はChatGPT、「表そのものを作ってほしい」はCopilot、という分け方が出発点です。</p>
+<h2>3つの使い方の違い</h2>
+<table><thead><tr><th style="text-align:left">方法</th><th style="text-align:left">必要なもの（概要）</th><th style="text-align:left">向く場面</th><th style="text-align:left">注意点</th></tr></thead><tbody><tr><td style="text-align:left">ChatGPT（Web版・コピペ／ファイル添付）</td><td style="text-align:left">ChatGPTのアカウント。ファイル添付はプランや提供状況による</td><td style="text-align:left">関数作成、データの整形案、エラーの原因調査</td><td style="text-align:left">出力は自分でExcelに貼り付け、結果を確認する必要がある</td></tr><tr><td style="text-align:left">ExcelのCopilot</td><td style="text-align:left">Microsoft 365の対象サブスクリプションなど、ライセンス条件あり</td><td style="text-align:left">表・グラフ・ピボットテーブルの作成、ブックの編集、データの分析</td><td style="text-align:left">使える範囲はライセンスと組織の設定で変わる</td></tr><tr><td style="text-align:left">アドイン／API連携</td><td style="text-align:left">アドインと、別途API利用料が要る場合がある</td><td style="text-align:left">セル単位でAIの処理を大量の行に適用したい場合</td><td style="text-align:left">料金は従量課金になる場合があり、導入前の確認が必須</td></tr></tbody></table>
+<p>ExcelのCopilotは、公式ヘルプによるとExcelの右下隅のアイコンから開き、編集・プラン・チャットの3つのモードがあります。既定は編集モードでブックを直接編集でき、プランモードは編集前に計画を作り、チャットモードはブックを変更せずに分析情報を得る使い方です。ライセンスの詳細は公式のよくある質問で確認してください。</p>
+<h2>関数作成：AIに渡す情報は4つだけ</h2>
+<p>関数をChatGPTに作ってもらうときは、次の4つをそろえて伝えると、使える数式が返ってきやすくなります。</p>
+<ol><li>列の構成（例：A列＝商品名、B列＝単価、C列＝数量）</li></ol><ol><li>ほしい結果（例：D列に合計金額）</li></ol><ol><li>条件（例：合計が1万円を超えたら「高額」と表示）</li></ol><ol><li>実際の見本を2〜3行（例：A2＝ノート、B2＝800、C2＝3）</li></ol>
+<p>依頼文の例：「A列に商品名、B列に単価、C列に数量が入っています。D列に合計金額を出す数式を作ってください。合計が1万円を超える場合は『高額』、それ以外は『通常』と表示してください。見本はA2＝ノート、B2＝800、C2＝3です。」</p>
+<p>考え方の中心は、IF関数と掛け算の組み合わせです。合計金額は <code>=B2*C2</code>、表示の切り替えは <code>=IF(B2*C2&gt;10000,"高額","通常")</code> のような形です。数式は自分のシートの列に合わせて置き換えてください。</p>
+<h3>よく使う関数の「AIに聞くときの言い方」</h3>
+<table><thead><tr><th style="text-align:left">したいこと</th><th style="text-align:left">代表的な関数</th><th style="text-align:left">AIへの伝え方</th></tr></thead><tbody><tr><td style="text-align:left">別の表から値を引いてくる</td><td style="text-align:left">XLOOKUP、VLOOKUP</td><td style="text-align:left">「商品コードで単価表から単価を引いてきて。見つからない場合は『未登録』と表示して」</td></tr><tr><td style="text-align:left">条件付きで合計する</td><td style="text-align:left">SUMIFS</td><td style="text-align:left">「担当者がAさんで、かつ月が4月の売上だけ合計して」</td></tr><tr><td style="text-align:left">条件付きで数える</td><td style="text-align:left">COUNTIFS</td><td style="text-align:left">「地域が東京で、ステータスが完了の件数を数えて」</td></tr><tr><td style="text-align:left">文字を区切りで分ける</td><td style="text-align:left">TEXTSPLIT</td><td style="text-align:left">「A列の『東京都／新宿区』を都道府県と市区町村に分けて」</td></tr><tr><td style="text-align:left">日付から年月だけ取り出す</td><td style="text-align:left">TEXT、YEAR、MONTH</td><td style="text-align:left">「日付から『2026年4月』の形で年月だけ取り出して」</td></tr></tbody></table>
+<p>XLOOKUPはVLOOKUPより柔軟な検索ができる関数です。古いExcelでは使えない場合があるため、まず1セルで試してから全体に広げてください。</p>
+<h3>VBAは「手順」を言葉で渡す</h3>
+<p>繰り返し作業は、VBA（マクロ）のコードをChatGPTに作らせる方法があります。依頼は「手順」を書くのがコツです。例：「フォルダ内のExcelファイルをすべて開き、各ファイルのA1の値を新しいシートに一覧でまとめるマクロを作ってください」。生成されたコードは、必ずコピーしたファイルで試し、動作確認が終わってから元のファイルを扱ってください。</p>
+<h2>データ整理：貼り付ける前に「型」を決める</h2>
+<p>AIにデータを渡す前に、整理のゴールを決めます。ゴールが曖昧なまま渡すと、出力も曖昧になります。</p>
+<ol><li>列を決める（例：日付／項目／金額）</li></ol><ol><li>日付の形を決める（例：2026/4/1）</li></ol><ol><li>金額は数字だけにする（「円」やカンマは後で書式で付ける）</li></ol><ol><li>空白と重複の扱いを決める</li></ol><ol><li>2〜3行の見本を作る</li></ol>
+<p>依頼文の例：「次のテキストを、日付・項目・金額の3列の表に変換してください。日付は2026/4/1の形にそろえ、金額は数字だけにしてください。」</p>
+<p>この手順で、メールやPDFからコピーした崩れたデータをExcelに貼れる表に整えられます。住所から都道府県だけを抜き出す抽出も同じ考え方です。個人情報や社外秘のデータは、使ってよいAIと入力範囲を社内ルールで事前に確認してください。</p>
+<h2>表の作り方：まず「テーブル化」する</h2>
+<p>表を作るときは、まずデータ範囲をExcelの「テーブル」として扱います。並べ替えやフィルター、集計が安定し、Copilotへの指示も伝わりやすくなります。</p>
+<table><thead><tr><th style="text-align:left">作りたいもの</th><th style="text-align:left">依頼のしかた</th><th style="text-align:left">確認する点</th></tr></thead><tbody><tr><td style="text-align:left">月別集計表</td><td style="text-align:left">「月ごとの売上を合計した表を作って」</td><td style="text-align:left">月の区切りと合計が元のデータと合うか</td></tr><tr><td style="text-align:left">ピボットテーブル</td><td style="text-align:left">「商品別・月別の売上をピボットテーブルで集計して」</td><td style="text-align:left">集計の単位（合計か件数か）が意図どおりか</td></tr><tr><td style="text-align:left">グラフ</td><td style="text-align:left">「月別売上の推移を折れ線グラフで」</td><td style="text-align:left">縦軸の単位と期間が正しいか</td></tr><tr><td style="text-align:left">条件付き書式</td><td style="text-align:left">「売上が目標未満のセルを目立たせて」</td><td style="text-align:left">条件の境界値が正しいか</td></tr></tbody></table>
+<p>グラフやピボットテーブルは、Copilotがソースデータと連動した編集可能な形で作る、と公式ヘルプで説明されています。</p>
+<h2>よくあるエラーと対処</h2>
+<p>AIが作った数式でエラーが出たときは、エラーメッセージごとChatGPTに伝えるのが早い方法です。代表的なエラーは次のとおりです。</p>
+<table><thead><tr><th style="text-align:left">エラー</th><th style="text-align:left">まず確認する点</th><th style="text-align:left">対処の方向性</th></tr></thead><tbody><tr><td style="text-align:left">#N/A</td><td style="text-align:left">検索する値が、検索先の表に本当にあるか</td><td style="text-align:left">表記ゆれ（全角・半角、空白、単位）がないか確認する</td></tr><tr><td style="text-align:left">#VALUE!</td><td style="text-align:left">数字のはずのセルに文字が混ざっていないか</td><td style="text-align:left">日付や金額が文字列になっていないか確認する</td></tr><tr><td style="text-align:left">#NAME?</td><td style="text-align:left">関数名のつづり</td><td style="text-align:left">関数名を正しいつづりに直す</td></tr><tr><td style="text-align:left">#REF!</td><td style="text-align:left">参照していたセルや列を削除していないか</td><td style="text-align:left">数式の参照範囲を作り直す</td></tr><tr><td style="text-align:left">#SPILL!</td><td style="text-align:left">結果を出す場所に他のデータがないか</td><td style="text-align:left">結果を出す範囲を空ける</td></tr><tr><td style="text-align:left">日付が「20260401」のまま</td><td style="text-align:left">セルが文字列として扱われていないか</td><td style="text-align:left">日付の形にそろえてから書式を適用する</td></tr><tr><td style="text-align:left">合計が合わない</td><td style="text-align:left">合計範囲に小計や見出し行が混ざっていないか</td><td style="text-align:left">集計する範囲を絞り直す</td></tr></tbody></table>
+<p>エラーの原因は、数式そのものより「元のデータの型と表記」の場合が多くあります。AIに修正を頼むときは、エラーが出たセル番地、使った数式、エラーメッセージの3つを一緒に伝えてください。</p>
+<h2>失敗しやすい使い方と確認方法</h2>
+<p>よくある失敗は3つあります。1つ目は、AIの出力をそのまま全体に広げることです。まず見本の2〜3行で試し、合計や件数が合うことを確認してから広げてください。2つ目は、古い解説の手順をそのまま使うことです。ExcelのCopilotは2026年に入って名称や画面が変わった、と解説記事で指摘されています。古い記事どおりに進まない場合は、公式ヘルプの最新の案内を優先してください。3つ目は、セルに入力するCOPILOT関数を前提にした解説をそのまま信じることです。2026年10月末時点の解説では、COPILOT関数は2026年9月14日に使えなくなった、とされています。使えない場合は公式ヘルプで現状を確認してください。</p>
+<h2>まとめ</h2>
+<ul><li>関数作成はChatGPT、表・グラフ作成はExcelのCopilot、と作業で使い分ける</li></ul><ul><li>AIへの依頼は「列の構成・ほしい結果・条件・見本の2〜3行」をそろえる</li></ul><ul><li>データ整理は「列・日付の形・金額の型・空白と重複の扱い」を先に決める</li></ul><ul><li>表はまずテーブル化し、集計単位を確認する</li></ul><ul><li>エラーは「セル番地・数式・エラーメッセージ」をAIに伝える</li></ul><ul><li>数式は見本で確かめてから全体に広げる</li></ul>
+<p>まずは1つの作業だけ、見本の数行で試してください。うまくいった依頼文はテンプレートとして残すと、次回からの時短になります。</p>
+<h2>出典</h2>
+<ul><li>Excel の Copilot の使用を開始する（Microsoft公式ヘルプ。3つのモードと開き方、できることを確認）: <a href="https://support.microsoft.com/ja-jp/excel/copilot/get-started-with-copilot-in-excel">https://support.microsoft.com/ja-jp/excel/copilot/get-started-with-copilot-in-excel</a></li></ul><ul><li>ChatGPTでエクセルを自動化するには？連携方法や関数・編集を解説（マネーフォワード クラウド。Web版・アドイン・データ分析の3つの方法とAPI料金の注意点を確認）: <a href="https://biz.moneyforward.com/ai/basic/2695/">https://biz.moneyforward.com/ai/basic/2695/</a></li></ul><ul><li>Excel Copilotとは？できること・使い方・使えない時の確認点（お名前.com。公式ページにもとづく8つのできることと3つのモードを確認）: <a href="https://www.onamae.com/business/article/334871/">https://www.onamae.com/business/article/334871/</a></li></ul><ul><li>Copilot Excelの使い方とプロンプト例20選（バイテックBLOG Biz。COPILOT関数の提供終了と、名称・画面の変更を確認）: <a href="https://biz.bytech.jp/blog/copilot-excel/">https://biz.bytech.jp/blog/copilot-excel/</a></li></ul>
+<p>※料金・仕様は変更されることがあります。契約や導入の前に各サービスの公式ページで最新情報を確認してください。本記事に確認できなかった細かな上限や料金は断定せず、公式確認を前提としています。</p>
+<p><a href="../index.html">← 記事一覧に戻る</a></p><div class="related"><h2>同じカテゴリの記事</h2><ul><li><a href="ai-email-reply-prompts.html">AIでメール返信を作るプロンプト例文集</a></li><li><a href="ai-meeting-minutes.html">AI議事録の自動作成 手順とコツ</a></li><li><a href="ai-slides-documents.html">AIで仕事の資料・スライドを作る方法</a></li><li><a href="chatgpt-pdf-summary.html">ChatGPTでPDF・長文資料を要約・読み解く方法</a></li><li><a href="ai-english-email-translation.html">AIで英文メール・翻訳を仕事で使う方法｜DeepLとChatGPTの使い分け</a></li><li><a href="chatgpt-data-analysis.html">ChatGPTでデータ分析・グラフ作成する方法｜CSV・Excelの読み込みと誤りを防ぐ確認手順</a></li></ul></div>
+</main>
+<footer class="site-footer">
+<div class="inner">
+<nav>
+<a href="../index.html">トップ</a>
+<a href="../about.html">運営者情報</a>
+<a href="../privacy.html">プライバシーポリシー</a>
+<a href="../contact.html">お問い合わせ</a>
+</nav>
+<div>© AI仕事術ラボ — 本サイトの記事は、各サービスの公式情報を確認しながら作成しています。料金・仕様は変更されることがあるため、契約前に公式ページで最新情報をご確認ください。</div>
+</div>
+</footer>
+</body>
+</html>
